@@ -4,6 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>주간 베스트 10 — 영화·OTT·책·음악 큐레이션</title>
+  <meta name="description" content="매일 한칸씩, 꼭 필요한 소식만. 이번 주 급상승 이유와 크로스미디어 페어링을 한눈에." />
+  <meta name="theme-color" content="#1B2A4A" />
+
+  <!-- SNS 공유 메타태그 (하루한칸 브랜드 OG) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="하루한칸 × 주간 베스트 10" />
+  <meta property="og:title" content="하루한칸 × 주간 베스트 10 (영화·OTT·책·음악)" />
+  <meta property="og:description" content="매일 한칸씩, 꼭 필요한 소식만. 이번 주 급상승 이유와 크로스미디어 페어링을 한눈에." />
+  <meta property="og:url" content="https://ocusun.github.io/weekly-best10/" />
+  <meta property="og:image" content="https://ocusun.github.io/weekly-best10/assets/haruhankan-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1448" />
+  <meta property="og:image:height" content="1086" />
+  <meta property="og:image:alt" content="하루한칸 — 매일 한칸씩, 꼭 필요한 소식만" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="하루한칸 × 주간 베스트 10 (영화·OTT·책·음악)" />
+  <meta name="twitter:description" content="매일 한칸씩, 꼭 필요한 소식만. 이번 주 급상승 이유와 크로스미디어 페어링을 한눈에." />
+  <meta name="twitter:image" content="https://ocusun.github.io/weekly-best10/assets/haruhankan-og.png" />
+  <meta name="twitter:image:alt" content="하루한칸 — 매일 한칸씩, 꼭 필요한 소식만" />
+
+  <!-- 파비콘: 하루한칸 초록 새싹 심볼 인라인 SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23F7F3EC%22/%3E%3Cg%20transform=%22translate%28-17.7%200.95%29%20scale%280.575%29%22%3E%3Cpath%20d=%22M85.5%2056.5v29%22%20fill=%22none%22%20stroke=%22%234E6530%22%20stroke-width=%225.4%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M84%2063.5C70%2063.5%2052%2057%2042%2045C38%2039%2036%2033%2036.5%2027.5C48%2025.5%2064%2031.5%2074%2043.5C80%2050.5%2083%2057.5%2084%2063.5Z%22%20fill=%22%234E6530%22/%3E%3Cpath%20d=%22M87%2063.5C101%2063.5%20119%2057%20129%2045C133%2039%20135%2033%20134.5%2023.5C123%2020.5%20107%2027%2097%2041C91%2048.5%2088%2056%2087%2063.5Z%22%20fill=%22%234E6530%22/%3E%3Cpath%20d=%22M54.5%2038C63%2044%2071%2050%2078.5%2058.5%22%20fill=%22none%22%20stroke=%22%23F8F4EC%22%20stroke-width=%222.8%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M117.5%2034C110%2040%20100%2049%2092.5%2057.5%22%20fill=%22none%22%20stroke=%22%23F8F4EC%22%20stroke-width=%222.8%22%20stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -90,31 +113,76 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    /* 하루한칸 브랜드 로고 (반응형 높이 32~36px) */
+    .brand-header-logo { height: 32px; width: auto; display: block; }
+    @media (min-width: 640px) { .brand-header-logo { height: 36px; } }
+    @media (max-width: 359px) {
+      .brand-header-logo { height: 28px; }
+      .brand-mini-badge { display: none; }
+    }
+    /* 히어로 브랜드 배경 + 아이보리/네이비 그라데이션 오버레이 */
+    .hero-brand-bg {
+      background-image: url('assets/haruhankan-og.png');
+      background-size: cover;
+      background-position: 50% 72%;
+      background-repeat: no-repeat;
+    }
+    .hero-brand-overlay {
+      background:
+        linear-gradient(180deg, rgba(27, 42, 74, 0.06) 0%, rgba(27, 42, 74, 0) 32%),
+        linear-gradient(90deg, #F7F3EC 0%, rgba(247, 243, 236, 0.97) 34%, rgba(247, 243, 236, 0.88) 52%, rgba(247, 243, 236, 0.52) 74%, rgba(247, 243, 236, 0.16) 100%);
+    }
+    @media (max-width: 1023px) {
+      .hero-brand-bg { background-size: auto 185%; background-position: 72% 82%; }
+      .hero-brand-overlay {
+        background:
+          linear-gradient(180deg, rgba(247, 243, 236, 0.95) 0%, rgba(247, 243, 236, 0.9) 48%, rgba(247, 243, 236, 0.76) 100%),
+          linear-gradient(135deg, rgba(27, 42, 74, 0.06) 0%, rgba(27, 42, 74, 0) 55%);
+      }
+    }
   </style>
 </head>
 <body class="paper-texture min-h-screen flex flex-col">
 
+  <!-- 하루한칸 브랜드 심볼 정의 (초록 새싹 #4E6530) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="hhk-sprout" viewBox="36 20 101 68">
+        <path d="M85.5 56.5v29" fill="none" stroke="#4E6530" stroke-width="5.4" stroke-linecap="round"></path>
+        <path d="M84 63.5C70 63.5 52 57 42 45C38 39 36 33 36.5 27.5C48 25.5 64 31.5 74 43.5C80 50.5 83 57.5 84 63.5Z" fill="#4E6530"></path>
+        <path d="M87 63.5C101 63.5 119 57 129 45C133 39 135 33 134.5 23.5C123 20.5 107 27 97 41C91 48.5 88 56 87 63.5Z" fill="#4E6530"></path>
+        <path d="M54.5 38C63 44 71 50 78.5 58.5" fill="none" stroke="#F8F4EC" stroke-width="2.8" stroke-linecap="round"></path>
+        <path d="M117.5 34C110 40 100 49 92.5 57.5" fill="none" stroke="#F8F4EC" stroke-width="2.8" stroke-linecap="round"></path>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- Sticky Top Editorial Bar -->
   <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-line/90">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-      <button id="btnLogoHome" type="button" class="flex items-center gap-2.5 group text-left shrink-0">
-        <span class="w-8 h-8 rounded-full bg-navy text-gold flex items-center justify-center font-serif font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <button id="btnLogoHome" type="button" class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 group text-left" aria-label="하루한칸 주간 베스트 10 — 홈으로 이동">
+        <!-- 하루한칸 미니 로고: 초록 새싹 심볼 + 딥네이비 워드마크 (인라인 SVG) -->
+        <svg class="brand-header-logo shrink-0" viewBox="0 0 166 46" role="img" aria-label="하루한칸">
+          <use href="#hhk-sprout" x="1" y="7" width="44" height="30"></use>
+          <text x="51" y="32.5" font-family="'Noto Serif KR', 'Noto Serif', Georgia, serif" font-size="25.5" font-weight="700" fill="#1B2A4A" letter-spacing="0.6">하루한칸</text>
+        </svg>
+        <span class="shrink-0 font-serif text-sm sm:text-lg leading-none text-goldDeep/70 select-none" aria-hidden="true">×</span>
+        <span class="brand-mini-badge shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-navy text-gold flex items-center justify-center font-serif font-bold text-xs sm:text-sm shadow-sm group-hover:scale-105 transition-transform">
           10
         </span>
-        <div class="leading-tight">
-          <p class="text-[11px] font-semibold tracking-[0.2em] text-goldDeep uppercase">Weekly Best 10</p>
-          <p class="text-sm sm:text-base font-serif font-bold text-navy">주간 문화 랭킹</p>
-        </div>
+        <span class="hidden md:block leading-tight min-w-0">
+          <span class="block text-[11px] font-semibold tracking-[0.2em] text-goldDeep uppercase">Weekly Best 10</span>
+          <span class="block text-sm lg:text-base font-serif font-bold text-navy whitespace-nowrap">주간 베스트 10</span>
+        </span>
       </button>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button id="btnHeaderShare" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-navy border border-line bg-white hover:border-gold hover:bg-goldTint/40 transition-colors">
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button id="btnHeaderShare" type="button" title="이번 주 요약 복사" aria-label="이번 주 요약 복사" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-navy border border-line bg-white hover:border-gold hover:bg-goldTint/40 transition-colors">
           <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">이번 주 요약 복사</span>
-          <span class="sm:hidden">요약</span>
         </button>
 
-        <button id="btnOpenBookmarks" type="button" class="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white hover:bg-navySoft transition-colors shadow-sm">
+        <button id="btnOpenBookmarks" type="button" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white hover:bg-navySoft transition-colors shadow-sm">
           <i data-lucide="bookmark" class="w-3.5 h-3.5 text-gold"></i>
           <span>관심찜</span>
           <span id="bookmarkCountBadge" class="ml-0.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-navy text-[11px] font-bold rank-num">0</span>
@@ -127,8 +195,14 @@
     <!-- Loading / Error Banner (visible only while loading or if fetch fails) -->
     <section id="dataNotice" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-8"></section>
 
-    <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-7 sm:pt-12 sm:pb-10">
+    <!-- Hero Section (하루한칸 브랜드 배너) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-9 pb-7 sm:pb-10">
+      <div class="hero-brand-card relative overflow-hidden rounded-3xl border border-line/90 shadow-sm bg-ivory">
+        <!-- 은은한 하루한칸 브랜드 배경 이미지 + 아이보리/네이비 그라데이션 오버레이 -->
+        <div class="absolute inset-0 hero-brand-bg" aria-hidden="true"></div>
+        <div class="absolute inset-0 hero-brand-overlay pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative px-5 sm:px-8 lg:px-10 pt-6 sm:pt-9 pb-6 sm:pb-8">
       <div class="flex flex-wrap items-center gap-2.5 mb-4">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold tracking-wide">
           <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
@@ -141,8 +215,8 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
         <div class="lg:col-span-8">
-          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-navy leading-snug sm:leading-snug lg:leading-snug tracking-tight" style="line-height: 1.36;">
-            영화·OTT·책·음악,<br class="hidden sm:block" />
+          <h1 class="font-serif text-[1.7rem] sm:text-4xl lg:text-[2.85rem] font-bold text-navy leading-snug sm:leading-snug lg:leading-snug tracking-tight" style="line-height: 1.36;">
+            영화·OTT·책·음악,<br />
             이번 주 <span class="text-goldDeep">주간 베스트 10</span>
           </h1>
           <p class="mt-3.5 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
@@ -174,6 +248,8 @@
       </div>
 
       <div class="h-px w-full gold-rule mt-7 sm:mt-9"></div>
+        </div>
+      </div>
     </section>
 
     <!-- Cross-media Pairing Spotlight -->
@@ -281,6 +357,12 @@
             <span class="w-7 h-7 rounded-full bg-gold text-navy flex items-center justify-center font-serif font-bold text-xs">10</span>
             <span class="font-serif text-lg font-bold text-white">주간 베스트 10</span>
           </div>
+          <p class="flex items-center gap-2 text-xs sm:text-[13px] text-white/80">
+            <span class="w-6 h-6 rounded-full bg-ivory flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="36 20 101 68" aria-hidden="true"><use href="#hhk-sprout" x="36" y="20" width="101" height="68"></use></svg>
+            </span>
+            <span><strong class="font-semibold text-gold">하루한칸</strong> · 매일 한칸씩, 꼭 필요한 소식만</span>
+          </p>
           <p class="text-xs sm:text-sm text-white/70 leading-relaxed max-w-lg">
             영화·OTT·책·음악의 공신력 있는 공식 차트를 한자리에 모아 ‘왜 떴는지’와 ‘함께 즐기면 좋은 조합’을 제안하는 주간 크로스미디어 큐레이션 서비스입니다.
           </p>
