@@ -3,11 +3,11 @@
     "siteTitle": "주간 베스트 10",
     "siteSubtitle": "영화·OTT·책·음악",
     "issueLabel": "2026년 12월 3주차",
-    "updatedAt": "2026-12-21T09:00:00+09:00",
-    "dateBadge": "2026.12.21(월) KST 기준 · 4개 부문 40선",
+    "updatedAt": "2026-12-21T06:03:42+09:00",
+    "dateBadge": "2026.12.21 KST 기준 · 4개 부문 40선",
     "trendVerdict": "‘듄스데이’ 극장 격돌부터 생성형 AI 보컬의 사상 첫 1위·13년 만의 역주행·AI 시대 인문학 열풍까지, 매체의 경계가 허물어진 연말 문화 지도입니다.",
     "disclaimer": "본 페이지는 공개된 공식 차트·보도 자료를 바탕으로 재구성한 주간 큐레이션 서비스입니다. 집계 시점 및 플랫폼 기준에 따라 실제 순위는 변동될 수 있으며, 확인되지 않은 매출·판매부수 수치는 임의로 기재하지 않았습니다. 제휴 링크 슬롯은 실제 트래킹 ID가 없는 안내용 버튼입니다.",
-    "sourcesSummary": "영화: 영화진흥위원회 KOBIS 일일 박스오피스(2026.12.20 기준) 및 언론 보도 누적 관객 수 · OTT: 키노라이츠 넷플릭스 인기 순위(2026.12.20 기준, 통합 랭킹 참고) · 책: 교보문고 주간 베스트셀러 종합(2026.12.10~12.16 집계, 12.18 발표) 및 예스24 12월 3주차 참고 · 음악: 멜론 주간 차트(2026.12.07~12.13 집계, 12.14 공개) 및 써클차트 50주차(12.17 발표).",
+    "sourcesSummary": "영화 · KOBIS(KOBIS 2026.12.20 기준) · OTT · 키노라이츠(키노라이츠 2026.12.20 기준) · 책 · 교보문고(2026.12.10~12.16 집계 (12.18 발표)) · 음악 · 멜론(Apple Music KR Sun, 20 De 기준)",
     "officialLinks": [
       {
         "label": "KOBIS 박스오피스",
@@ -71,8 +71,8 @@
     "music": {
       "label": "음악 · 멜론",
       "title": "멜론 주간 차트 TOP 10",
-      "date": "2026.12.07~12.13 집계 (12.14 공개)",
-      "sourceNote": "멜론 주간 차트 기준이며, 써클차트 50주차(12.06~12.12 집계, 12.17 발표) 기록을 함께 표기했습니다.",
+      "date": "Apple Music KR Sun, 20 De 기준",
+      "sourceNote": "한국 Apple Music 공식 Most Played Top Songs RSS(Sun, 20 De) 자동 집계 데이터입니다.",
       "chartUrl": "https://www.melon.com/chart/week/index.htm",
       "icon": "music",
       "affiliateText": "음원·OST 듣기 (제휴 슬롯)"
@@ -661,19 +661,20 @@
       "id": "music-1",
       "cat": "music",
       "rank": 1,
-      "changeType": "steady",
-      "changeText": "—",
-      "title": "꿈꾸던 어른이 되었나요?",
-      "creator": "머무르 (생성형 AI 보컬)",
-      "genre": "록 발라드",
+      "changeType": "new",
+      "changeText": "NEW",
+      "title": "Love Options",
+      "creator": "베스티",
+      "genre": "K-Pop",
       "metrics": [
-        "멜론 주간 1위",
-        "써클 디지털 7관왕"
+        "Apple Music KR 1위",
+        "발매 2013-10-17"
       ],
-      "why": "생성형 AI 기술로 보컬을 구현한 곡 사상 첫 주간 1위 기록. 써클차트 디지털·스트리밍·노래방 등 7개 부문을 석권했다.",
-      "comment": "2026년 가요계를 관통하는 가장 놀라운 장면. 연말이 되니 가사 한 줄이 더 깊게 박힌다.",
-      "deep": "지난 6월 발매 이후 입소문을 타며 정상에 오른 뒤 멜론 주간·TOP100 1위를 동시 수성 중이다. 써클지수 18,789,681점으로 디지털 부문 압도적 1위를 기록했다.",
-      "query": "머무르 꿈꾸던 어른이 되었나요"
+      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 1위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
+      "deep": "베스티의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 1위입니다.",
+      "query": "베스티 Love Options",
+      "url": "https://music.apple.com/kr/album/love-options/913802950?i=913803072"
     },
     {
       "id": "music-2",
@@ -681,37 +682,37 @@
       "rank": 2,
       "changeType": "up",
       "changeText": "▲1",
-      "title": "연애의 조건 (Love Options)",
-      "creator": "베스티 (BESTie)",
-      "genre": "K-POP / 댄스",
+      "title": "체포하겠어",
+      "creator": "아일릿",
+      "genre": "K-Pop",
       "metrics": [
-        "멜론 주간 2위 (▲1)",
-        "써클 글로벌 4주 1위",
-        "뮤직뱅크 첫 1위"
+        "Apple Music KR 2위",
+        "발매 2026-10-26"
       ],
-      "why": "2013년 발매곡이 숏폼 콘텐츠를 타고 13년 만에 역주행. 데뷔 4,908일 만의 첫 음악방송 1위 신기록을 썼다.",
-      "comment": "K-POP 걸그룹 최장 기간 첫 1위라는 드라마틱한 서사. 이래서 차트 보는 맛이 있다.",
-      "deep": "써클차트 글로벌 K-pop 4주 연속 1위와 12월 18일 KBS 뮤직뱅크 K-차트 1위까지 거머쥐며 2026년 최대 역주행 신화로 기록됐다.",
-      "query": "베스티 연애의 조건 Love Options"
+      "why": "음악중심 2주 연속 1위(통산 5관왕)와 써클 소셜차트 3.0 7주 연속 1위로 글로벌 화제성 최상위를 유지 중이다.",
+      "comment": "강렬한 훅과 숏폼 챌린지가 만나 여전히 뜨거운 4세대 대표 음원 파워.",
+      "deep": "써클차트 디지털 부문 2위(14,179,093점)를 기록하며 12월 연말 음원 전쟁의 한 축을 담당하고 있다.",
+      "query": "아일릿 체포하겠어",
+      "url": "https://music.apple.com/kr/album/%EC%B2%B4%ED%8F%AC%ED%95%98%EA%B2%A0%EC%96%B4/6818511623?i=6818511627"
     },
     {
       "id": "music-3",
       "cat": "music",
       "rank": 3,
-      "changeType": "down",
-      "changeText": "▼1",
-      "title": "체포하겠어",
-      "creator": "아일릿 (ILLIT) · 미니 5집 《BREAK EVEN》",
-      "genre": "K-POP / 댄스",
+      "changeType": "new",
+      "changeText": "NEW",
+      "title": "Love is Blind",
+      "creator": "코드 쿤스트 & 정국",
+      "genre": "K-Pop",
       "metrics": [
-        "멜론 주간 3위",
-        "써클 소셜 7주 1위",
-        "음중 2주 연속 1위"
+        "Apple Music KR 3위",
+        "발매 2026-12-03"
       ],
-      "why": "음악중심 2주 연속 1위(통산 5관왕)와 써클 소셜차트 3.0 7주 연속 1위로 글로벌 화제성 최상위를 유지 중이다.",
-      "comment": "강렬한 훅과 숏폼 챌린지가 만나 여전히 뜨거운 4세대 대표 음원 파워.",
-      "deep": "써클차트 디지털 부문 2위(14,179,093점)를 기록하며 12월 연말 음원 전쟁의 한 축을 담당하고 있다.",
-      "query": "아일릿 체포하겠어 BREAK EVEN"
+      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 3위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
+      "deep": "코드 쿤스트 & 정국의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 3위입니다.",
+      "query": "코드 쿤스트 & 정국 Love is Blind",
+      "url": "https://music.apple.com/kr/album/love-is-blind/6841269747?i=6841269754"
     },
     {
       "id": "music-4",
@@ -720,124 +721,131 @@
       "changeType": "steady",
       "changeText": "—",
       "title": "NEON",
-      "creator": "A2O, A2O LITE",
-      "genre": "K-POP / 댄스",
+      "creator": "A2O & A2O LITE",
+      "genre": "K-Pop",
       "metrics": [
-        "멜론 주간 4위",
-        "써클 디지털 3위"
+        "Apple Music KR 4위",
+        "발매 2026-10-13"
       ],
       "why": "쇼케이팝 1위와 써클 디지털 3위(13,488,171점)를 기록하며 Z세대 중심의 중독성 있는 롱런을 이어간다.",
       "comment": "귀에 감기는 신스 사운드와 세련된 비트. 연말 드라이브·운동 플레이리스트 필수 트랙.",
       "deep": "멜론 주간과 실시간 TOP100 모두 4위권을 단단히 지키며 신흥 강자로서의 존재감을 확고히 했다.",
-      "query": "A2O A2O LITE NEON"
+      "query": "A2O & A2O LITE NEON",
+      "url": "https://music.apple.com/kr/album/neon/6820428726?i=6820428730"
     },
     {
       "id": "music-5",
       "cat": "music",
       "rank": 5,
-      "changeType": "steady",
-      "changeText": "—",
-      "title": "With",
-      "creator": "RESCENE (리센느)",
-      "genre": "K-POP",
+      "changeType": "new",
+      "changeText": "NEW",
+      "title": "KISS N TELL",
+      "creator": "aespa",
+      "genre": "음악",
       "metrics": [
-        "멜론 주간 5위",
-        "브랜드평판 1위"
+        "Apple Music KR 5위",
+        "발매 2026-07-23"
       ],
-      "why": "12월 아이돌그룹 브랜드평판 1위(7,314,194점)의 저력과 함께 4곡을 동시에 TOP 11에 올렸다.",
-      "comment": "단독콘서트와 전국투어 매진 행렬이 그대로 음원 차트 지배력으로 이어지는 중.",
-      "deep": "리센느는 〈With〉 5위, 〈LOVE ATTACK〉 8위, 〈백화요란〉 9위, 〈Deja Vu〉 11위까지 차트를 수놓으며 12월 대세 걸그룹임을 입증했다.",
-      "query": "리센느 RESCENE With"
+      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 5위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
+      "deep": "aespa의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 5위입니다.",
+      "query": "aespa KISS N TELL",
+      "url": "https://music.apple.com/kr/album/kiss-n-tell/6790439170?i=6790439171"
     },
     {
       "id": "music-6",
       "cat": "music",
       "rank": 6,
-      "changeType": "up",
-      "changeText": "▲2",
-      "title": "생각을 멈추다 보면",
-      "creator": "최유리",
-      "genre": "인디 / 발라드",
+      "changeType": "down",
+      "changeText": "▼5",
+      "title": "꿈꾸던 어른이 되었나요?",
+      "creator": "머무르",
+      "genre": "록",
       "metrics": [
-        "멜론 주간 6위 (▲2)",
-        "자체 최고 순위"
+        "Apple Music KR 6위",
+        "발매 2026-06-23"
       ],
-      "why": "겨울밤의 공기와 꼭 어울리는 차분한 음색과 위로의 가사로 자체 최고 순위를 6위로 경신했다.",
-      "comment": "복잡한 연말 생각을 잠깐 내려놓고 싶을 때 가장 먼저 손이 가는 목소리.",
-      "deep": "별다른 대형 프로모션 없이도 리스너들의 자발적 추천과 플레이리스트 편입만으로 2계단 상승하며 TOP 5 진입을 넘보고 있다.",
-      "query": "최유리 생각을 멈추다 보면"
+      "why": "생성형 AI 기술로 보컬을 구현한 곡 사상 첫 주간 1위 기록. 써클차트 디지털·스트리밍·노래방 등 7개 부문을 석권했다.",
+      "comment": "2026년 가요계를 관통하는 가장 놀라운 장면. 연말이 되니 가사 한 줄이 더 깊게 박힌다.",
+      "deep": "지난 6월 발매 이후 입소문을 타며 정상에 오른 뒤 멜론 주간·TOP100 1위를 동시 수성 중이다. 써클지수 18,789,681점으로 디지털 부문 압도적 1위를 기록했다.",
+      "query": "머무르 꿈꾸던 어른이 되었나요?",
+      "url": "https://music.apple.com/kr/album/%EA%BF%88%EA%BE%B8%EB%8D%98-%EC%96%B4%EB%A5%B8%EC%9D%B4-%EB%90%98%EC%97%88%EB%82%98%EC%9A%94/6781521706?i=6781521710"
     },
     {
       "id": "music-7",
       "cat": "music",
       "rank": 7,
       "changeType": "down",
-      "changeText": "▼1",
-      "title": "퇴사할게여 (Narr. 기안84)",
-      "creator": "소연 (SOYEON)",
-      "genre": "힙합 / 댄스",
+      "changeText": "▼2",
+      "title": "With",
+      "creator": "리센느",
+      "genre": "K-Pop",
       "metrics": [
-        "멜론 주간 7위",
-        "TOP100 상위 유지"
+        "Apple Music KR 7위",
+        "발매 2026-11-03"
       ],
-      "why": "연말 직장인 공감 가사와 기안84의 찰진 내레이션 조합이 밈처럼 확산되며 여전히 뜨거운 인기를 누린다.",
-      "comment": "회사원 단톡방 공유율 1순위일 듯한 위트와 현실감.",
-      "deep": "소연 특유의 날카로운 프로듀싱에 의외의 내레이션 캐스팅이 더해져 2030 직장인 리스너들의 반복 재생을 이끌고 있다.",
-      "query": "소연 퇴사할게여 기안84"
+      "why": "12월 아이돌그룹 브랜드평판 1위(7,314,194점)의 저력과 함께 4곡을 동시에 TOP 11에 올렸다.",
+      "comment": "단독콘서트와 전국투어 매진 행렬이 그대로 음원 차트 지배력으로 이어지는 중.",
+      "deep": "리센느는 〈With〉 5위, 〈LOVE ATTACK〉 8위, 〈백화요란〉 9위, 〈Deja Vu〉 11위까지 차트를 수놓으며 12월 대세 걸그룹임을 입증했다.",
+      "query": "리센느 With",
+      "url": "https://music.apple.com/kr/album/with/6828335122?i=6828335406"
     },
     {
       "id": "music-8",
       "cat": "music",
       "rank": 8,
-      "changeType": "down",
-      "changeText": "▼1",
-      "title": "LOVE ATTACK",
-      "creator": "RESCENE (리센느)",
-      "genre": "K-POP",
+      "changeType": "new",
+      "changeText": "NEW",
+      "title": "Ling Ling",
+      "creator": "검정치마",
+      "genre": "음악",
       "metrics": [
-        "멜론 주간 8위",
-        "리센느 TOP10 3곡"
+        "Apple Music KR 8위",
+        "발매 2022-09-15"
       ],
-      "why": "단독콘서트·전국투어 화제성과 그룹 브랜드평판 1위 효과로 타이틀과 수록곡이 동반 롱런 중이다.",
-      "comment": "청량한 에너지로 계절을 가리지 않고 다시 듣게 되는 팀 대표곡.",
-      "deep": "신곡 〈With〉의 상승세와 맞물려 신규 유입 팬들이 팀의 전작을 함께 스트리밍하며 차트 상위권을 견고하게 지키고 있다.",
-      "query": "리센느 LOVE ATTACK"
+      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 8위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
+      "deep": "검정치마의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 8위입니다.",
+      "query": "검정치마 Ling Ling",
+      "url": "https://music.apple.com/kr/album/ling-ling/1644821406?i=1644821665"
     },
     {
       "id": "music-9",
       "cat": "music",
       "rank": 9,
-      "changeType": "steady",
-      "changeText": "—",
-      "title": "백화요란 (Inside Out)",
-      "creator": "RESCENE (리센느)",
-      "genre": "K-POP",
+      "changeType": "new",
+      "changeText": "NEW",
+      "title": "REDRED",
+      "creator": "코르티스",
+      "genre": "K-Pop",
       "metrics": [
-        "멜론 주간 9위",
-        "리센느 TOP10 3곡"
+        "Apple Music KR 9위",
+        "발매 2026-04-20"
       ],
-      "why": "멜론 주간 TOP 10 안에 리센느가 세 곡(5·8·9위)을 나란히 채우며 압도적인 음원 파워를 입증했다.",
-      "comment": "한 그룹의 서로 다른 무드 세 곡이 동시에 10위권에 있다는 사실만으로 충분하다.",
-      "deep": "12월 아이돌그룹 브랜드평판 1위(긍정 비율 93.48%)에 걸맞은 팬덤과 대중성의 균형을 보여주는 트랙이다.",
-      "query": "리센느 백화요란 Inside Out"
+      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 9위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
+      "deep": "코르티스의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 9위입니다.",
+      "query": "코르티스 REDRED",
+      "url": "https://music.apple.com/kr/album/redred/1887671065?i=1887671067"
     },
     {
       "id": "music-10",
       "cat": "music",
       "rank": 10,
-      "changeType": "steady",
-      "changeText": "—",
-      "title": "갑자기",
-      "creator": "아이오아이 (I.O.I)",
-      "genre": "K-POP / 발라드",
+      "changeType": "new",
+      "changeText": "NEW",
+      "title": "Heavy Serenade",
+      "creator": "NMIXX",
+      "genre": "K-Pop",
       "metrics": [
-        "멜론 주간 10위",
-        "연말 플레이리스트"
+        "Apple Music KR 10위",
+        "발매 2026-05-11"
       ],
-      "why": "추억과 감성을 자극하는 완전체 서사가 연말 회고 무드와 맞물리며 TOP 10 마지막 자리를 지켰다.",
-      "comment": "한 해가 저물어갈 때 갑자기 떠오르는 반가운 이름과 멜로디.",
-      "deep": "2010년대 후반을 함께한 리스너들의 추억 소환과 연말 결산 플레이리스트 편입으로 꾸준한 청취가 이어지고 있다.",
-      "query": "아이오아이 갑자기"
+      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 10위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
+      "deep": "NMIXX의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 10위입니다.",
+      "query": "NMIXX Heavy Serenade",
+      "url": "https://music.apple.com/kr/album/heavy-serenade/1892954835?i=1892954841"
     }
   ]
 }
