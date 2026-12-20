@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import urllib.error
+from email.utils import parsedate_to_datetime
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -37,6 +38,9 @@ TIMEOUT_SECONDS = 20
 APPLE_MUSIC_RSS_URL = (
     "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/10/songs.json"
 )
+APPLE_MUSIC_CHART_URL = "https://music.apple.com/kr/new/top-charts"
+APPLE_MUSIC_LABEL = "음악 · Apple Music KR"
+APPLE_MUSIC_TITLE = "Apple Music KR 인기곡 TOP 10"
 KOBIS_WEEKLY_URL = (
     "http://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchWeeklyBoxOfficeList.json"
 )
@@ -80,6 +84,34 @@ def kst_issue_label(now_kst: dt.datetime) -> str:
 
 def normalize_title(title: str) -> str:
     return re.sub(r"\s+", "", title).lower()
+
+
+def normalize_feed_date(value: Any, fallback: dt.datetime | None = None) -> str:
+    """Normalize an RSS date (RFC 2822 or ISO) to YYYY-MM-DD.
+
+    Apple Music RSS returns RFC 2822 values such as
+    "Sun, 20 Dec 2026 07:00:00 +0900". Slicing the raw string cut the date
+    off mid-month, so parse the value explicitly instead.
+    """
+    raw = str(value or "").strip()
+    if raw:
+        try:
+            return parsedate_to_datetime(raw).strftime("%Y-%m-%d")
+        except (TypeError, ValueError, OverflowError):
+            pass
+        try:
+            return dt.datetime.fromisoformat(raw.replace("Z", "+00:00")).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+        match = re.search(r"\d{4}-\d{2}-\d{2}", raw)
+        if match:
+            return match.group(0)
+        try:
+            return dt.datetime.strptime(raw, "%Y.%m.%d").strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    base = fallback or dt.datetime.now(KST)
+    return base.strftime("%Y-%m-%d")
 
 
 def compute_rank_change(
@@ -279,7 +311,7 @@ def fetch_apple_music_songs(
 
         prev_by_title = {normalize_title(r["title"]): r["rank"] for r in prev_items}
         prev_detail_by_title = {normalize_title(r["title"]): r for r in prev_items}
-        updated = (feed.get("updated") or now_kst.strftime("%Y-%m-%d"))[:10]
+        updated = normalize_feed_date(feed.get("updated"), now_kst)
 
         items: list[dict[str, Any]] = []
         for rank, row in enumerate(rows[:10], start=1):
@@ -496,6 +528,9 @@ def main() -> int:
             by_cat["music"], date_str, source_note = music_res
             category_meta["music"]["date"] = date_str
             category_meta["music"]["sourceNote"] = source_note
+            category_meta["music"]["label"] = APPLE_MUSIC_LABEL
+            category_meta["music"]["title"] = APPLE_MUSIC_TITLE
+            category_meta["music"]["chartUrl"] = APPLE_MUSIC_CHART_URL
             updated_categories.append("음악(Apple Music KR)")
 
     if not updated_categories:
