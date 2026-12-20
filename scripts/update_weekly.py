@@ -41,6 +41,8 @@ APPLE_MUSIC_RSS_URL = (
 APPLE_MUSIC_CHART_URL = "https://music.apple.com/kr/new/top-charts"
 APPLE_MUSIC_LABEL = "음악 · Apple Music KR"
 APPLE_MUSIC_TITLE = "Apple Music KR 인기곡 TOP 10"
+KOBIS_LABEL = "영화 · KOBIS"
+ALADIN_LABEL = "책 · 알라딘"
 KOBIS_WEEKLY_URL = (
     "http://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchWeeklyBoxOfficeList.json"
 )
@@ -87,36 +89,133 @@ def normalize_title(title: str) -> str:
 
 
 def normalize_feed_date(value: Any, fallback: dt.datetime | None = None) -> str:
-    """Normalize an RSS date (RFC 2822 or ISO) to YYYY-MM-DD.
+    """Normalize an RSS date (RFC 2822 or ISO) to dotted YYYY.MM.DD.
 
     Apple Music RSS returns RFC 2822 values such as
     "Sun, 20 Dec 2026 07:00:00 +0900". Slicing the raw string cut the date
-    off mid-month, so parse the value explicitly instead.
+    off mid-month, so parse the value explicitly instead. All display dates
+    on the site use YYYY.MM.DD (e.g. 2026.12.20).
     """
     raw = str(value or "").strip()
     if raw:
         try:
-            return parsedate_to_datetime(raw).strftime("%Y-%m-%d")
+            return parsedate_to_datetime(raw).strftime("%Y.%m.%d")
         except (TypeError, ValueError, OverflowError):
             pass
         try:
-            return dt.datetime.fromisoformat(raw.replace("Z", "+00:00")).strftime("%Y-%m-%d")
+            return dt.datetime.fromisoformat(raw.replace("Z", "+00:00")).strftime("%Y.%m.%d")
         except ValueError:
             pass
         match = re.search(r"\d{4}-\d{2}-\d{2}", raw)
         if match:
-            return match.group(0)
+            return match.group(0).replace("-", ".")
         try:
-            return dt.datetime.strptime(raw, "%Y.%m.%d").strftime("%Y-%m-%d")
+            return dt.datetime.strptime(raw, "%Y.%m.%d").strftime("%Y.%m.%d")
         except ValueError:
             pass
     base = fallback or dt.datetime.now(KST)
-    return base.strftime("%Y-%m-%d")
+    return base.strftime("%Y.%m.%d")
+
+
+def format_dot_date(value: Any) -> str:
+    """Convert YYYY-MM-DD / YYYYMMDD occurrences in a display string to YYYY.MM.DD."""
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if re.fullmatch(r"\d{8}", text):
+        return f"{text[:4]}.{text[4:6]}.{text[6:8]}"
+    text = re.sub(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)", r"\1.\2.\3", text)
+    text = re.sub(r"(?<!\d)(\d{4})(\d{2})(\d{2})(?!\d)", r"\1.\2.\3", text)
+    return text
+
+
+def format_kobis_range(show_range: Any) -> str:
+    """Format a KOBIS showRange (e.g. 20261214~20261220) as YYYY.MM.DD~MM.DD."""
+    raw = str(show_range or "").strip()
+    match = re.fullmatch(r"(\d{4})(\d{2})(\d{2})~(\d{4})(\d{2})(\d{2})", raw)
+    if match:
+        if match.group(1) == match.group(4):
+            return f"{match.group(1)}.{match.group(2)}.{match.group(3)}~{match.group(5)}.{match.group(6)}"
+        return (
+            f"{match.group(1)}.{match.group(2)}.{match.group(3)}~"
+            f"{match.group(4)}.{match.group(5)}.{match.group(6)}"
+        )
+    return format_dot_date(raw)
+
+
+def extract_release_date(value: Any) -> str:
+    """Return a release date in YYYY.MM.DD from an RSS releaseDate value."""
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    match = re.search(r"\d{4}[-.]\d{2}[-.]\d{2}", raw)
+    if match:
+        return match.group(0).replace("-", ".")
+    match = re.search(r"\d{4}\d{2}\d{2}", raw)
+    if match:
+        return format_dot_date(match.group(0))
+    return raw
+
+
+def release_year(release: str) -> int | None:
+    match = re.match(r"(\d{4})", str(release or ""))
+    return int(match.group(1)) if match else None
+
+
+def source_label_changed(prev_label: Any, new_label: str) -> bool:
+    """True when the category's source label differs from the previous weekly.json.
+
+    Rank-change badges (▲/▼/NEW) are only valid when comparing the same source
+    across weeks. If the source label changed, the old ranks are not comparable.
+    """
+    return str(prev_label or "").strip() != str(new_label or "").strip()
+
+
+def strip_source_prefix(date_text: Any, label: str) -> str:
+    """Drop a duplicated source name from the start of a date caption.
+
+    e.g. label "음악 · Apple Music KR" + date "Apple Music KR 2026.12.20 기준"
+    becomes "2026.12.20 기준".
+    """
+    text = str(date_text or "").strip()
+    if not text:
+        return ""
+    source_name = label.split("·", 1)[1].strip() if "·" in label else label.strip()
+    candidates = [source_name]
+    if source_name:
+        candidates.append(source_name.split()[0])
+    for candidate in candidates:
+        if candidate and text.startswith(candidate):
+            return text[len(candidate):].lstrip(" ·-")
+    return text
+
+
+def normalize_display_date(date_text: Any, label: str = "") -> str:
+    """Normalize a category date caption to a non-duplicated YYYY.MM.DD form."""
+    text = str(date_text or "").strip()
+    if label:
+        text = strip_source_prefix(text, label)
+    return format_dot_date(text)
+
+
+def build_sources_summary(category_meta: dict[str, Any]) -> str:
+    """Build the footer source summary without repeating the source name twice."""
+    parts: list[str] = []
+    for cat in ("movie", "ott", "book", "music"):
+        cm = category_meta.get(cat) or {}
+        label = str(cm.get("label") or "").strip()
+        if not label:
+            continue
+        date_text = normalize_display_date(cm.get("date"), label)
+        parts.append(f"{label}({date_text})" if date_text else label)
+    return " · ".join(parts)
 
 
 def compute_rank_change(
-    title: str, new_rank: int, prev_map: dict[str, int]
+    title: str, new_rank: int, prev_map: dict[str, int], allow_compare: bool = True
 ) -> tuple[str, str]:
+    if not allow_compare:
+        return "steady", "—"
     key = normalize_title(title)
     if not prev_map or key not in prev_map:
         return "new", "NEW"
@@ -129,6 +228,57 @@ def compute_rank_change(
     return "steady", "—"
 
 
+MUSIC_COMMENT_TEMPLATES = {
+    1: "이번 주 한국 Apple Music 인기곡 차트 정상. 지금 가장 먼저 눌러 듣는 1순위 트랙입니다.",
+    2: "2위 자리의 강력한 경쟁자. 한 번 들으면 흐름을 따라 부르게 되는 트랙입니다.",
+    3: "상위 3위권을 지키는 곡. 발매 직후부터 꾸준히 재생을 모으며 TOP 3에 안착했습니다.",
+    4: "TOP 5 안정권에 든 곡. 리듬감 있는 사운드로 플레이리스트를 채워 줍니다.",
+    5: "TOP 5에 자리한 인기 트랙. 매일의 플레이리스트에서 꾸준히 재생되고 있습니다.",
+    6: "중위권을 지키는 롱런 트랙. 입소문을 타고 오래 재생되는 곡입니다.",
+    7: "7위에서 꾸준한 존재감을 보이는 곡. 한 번 들으면 멈추기 어려운 흐름입니다.",
+    8: "8위에 오른 인기 트랙. 오랜 팬과 새 청취자를 함께 불러들이고 있습니다.",
+    9: "9위에 자리한 인기 트랙. 꾸준한 재생으로 TOP 10을 지키고 있습니다.",
+    10: "10위권을 지키는 트랙. 차트 마지막 자리까지 놓치기 아까운 곡입니다.",
+}
+
+MUSIC_WHY_BY_RANK = {
+    1: "한국 Apple Music 인기 곡 차트({updated}) 1위. 이번 주 가장 많이 재생된 곡입니다.",
+    2: "한국 Apple Music 인기 곡 차트({updated}) 2위. 상위권 경쟁의 한가운데에 서 있습니다.",
+    3: "한국 Apple Music 인기 곡 차트({updated}) 3위로 상위 3위권에 안착했습니다.",
+    4: "한국 Apple Music 인기 곡 차트({updated}) 4위. TOP 5 안에서 꾸준히 재생되고 있습니다.",
+    5: "한국 Apple Music 인기 곡 차트({updated}) 5위. TOP 5를 지키며 롱런 중입니다.",
+    6: "한국 Apple Music 인기 곡 차트({updated}) 6위. 중위권에서 꾸준히 회자되고 있습니다.",
+    7: "한국 Apple Music 인기 곡 차트({updated}) 7위. 꾸준한 재생으로 순위를 지키고 있습니다.",
+    8: "한국 Apple Music 인기 곡 차트({updated}) 8위. 10위권 안에서 꾸준한 인기를 이어가고 있습니다.",
+    9: "한국 Apple Music 인기 곡 차트({updated}) 9위. 식지 않는 재생으로 TOP 10을 지키고 있습니다.",
+    10: "한국 Apple Music 인기 곡 차트({updated}) 10위. 10위권을 지키며 꾸준히 사랑받고 있습니다.",
+}
+
+
+def music_why_template(rank: int, updated: str) -> str:
+    template = MUSIC_WHY_BY_RANK.get(rank, "한국 Apple Music 인기 곡 차트({updated}) {rank}위를 기록했습니다.")
+    return template.format(updated=updated, rank=rank)
+
+
+def music_comment_template(
+    rank: int, genre: str, release: str, now_kst: dt.datetime | None = None
+) -> str:
+    """Pick a comment template by rank band, genre and release age."""
+    base = MUSIC_COMMENT_TEMPLATES.get(rank, "한국 Apple Music 인기곡 차트 TOP 10에 오른 트랙입니다.")
+    year = release_year(release)
+    current_year = (now_kst or dt.datetime.now(KST)).year
+    if year is not None and current_year - year >= 5:
+        return (
+            f"{year}년 발매곡이 {current_year - year}년 만에 {rank}위에 오른 역주행의 주인공. "
+            "시간을 건너 다시 사랑받는 스테디 트랙입니다."
+        )
+    if genre == "록":
+        return f"록 사운드가 살아 있는 {rank}위 트랙. 밴드 편성의 힘이 그대로 전해지는 곡입니다."
+    if genre and genre not in ("K-Pop", "음악"):
+        return f"{genre} 색깔이 뚜렷한 {rank}위 트랙. 차트 안에서 장르의 폭을 넓혀 줍니다."
+    return base
+
+
 def format_int(value: str | int | None) -> str:
     try:
         return f"{int(value):,}"
@@ -137,7 +287,10 @@ def format_int(value: str | int | None) -> str:
 
 
 def fetch_kobis_movies(
-    api_key: str, prev_items: list[dict[str, Any]], now_kst: dt.datetime
+    api_key: str,
+    prev_items: list[dict[str, Any]],
+    now_kst: dt.datetime,
+    source_changed: bool = False,
 ) -> tuple[list[dict[str, Any]], str, str] | None:
     if not api_key:
         log("KOBIS_API_KEY not set — preserving existing movie rankings.")
@@ -164,6 +317,7 @@ def fetch_kobis_movies(
         prev_by_title = {normalize_title(r["title"]): r["rank"] for r in prev_items}
         prev_detail_by_title = {normalize_title(r["title"]): r for r in prev_items}
         show_range = result.get("showRange", target_date)
+        show_display = format_kobis_range(show_range)
 
         items: list[dict[str, Any]] = []
         for idx, row in enumerate(rows[:10], start=1):
@@ -178,7 +332,10 @@ def fetch_kobis_movies(
 
             rank_int = int(row.get("rankInten") or 0)
             old_new = (row.get("rankOldAndNew") or "").upper()
-            if old_new == "NEW":
+            if source_changed:
+                # Source changed: do not carry over rank-change badges from old data.
+                change_type, change_text = "steady", "—"
+            elif old_new == "NEW":
                 change_type, change_text = "new", "NEW"
             elif rank_int > 0:
                 change_type, change_text = "up", f"▲{rank_int}"
@@ -203,18 +360,20 @@ def fetch_kobis_movies(
                     "creator": (existing or {}).get("creator") or (f"개봉 {open_dt}" if open_dt else "극장 상영작"),
                     "genre": (existing or {}).get("genre") or "영화",
                     "metrics": metrics,
-                    "why": (existing or {}).get("why") or f"KOBIS 주간 박스오피스 집계({show_range}) 기준 주간 관객 {audi_cnt}명을 동원했습니다.",
+                    "why": (existing or {}).get("why") or f"KOBIS 주간 박스오피스 집계({show_display}) 기준 주간 관객 {audi_cnt}명을 동원했습니다.",
                     "comment": (existing or {}).get("comment") or "극장가 상위권을 유지하며 꾸준히 관객 선택을 받고 있는 화제작.",
-                    "deep": (existing or {}).get("deep") or f"영화진흥위원회 KOBIS 집계 기간({show_range}) 기준 누적 관객 {audi_acc}명을 기록 중입니다.",
+                    "deep": (existing or {}).get("deep") or f"영화진흥위원회 KOBIS 집계 기간({show_display}) 기준 누적 관객 {audi_acc}명을 기록 중입니다.",
                     "query": f"{title} 영화",
                 }
             )
 
         if len(items) < 5:
             return None
-        date_str = f"KOBIS {show_range} 주간 기준"
-        source_note = f"영화진흥위원회 KOBIS Open API 주간 박스오피스({show_range}) 자동 집계 데이터입니다."
-        log(f"Fetched {len(items)} movie items from KOBIS ({show_range}).")
+        # The label ("영화 · KOBIS") already carries the source name, so the
+        # date caption must not repeat "KOBIS" inside parentheses.
+        date_str = f"{show_display} 주간 기준"
+        source_note = f"영화진흥위원회 KOBIS Open API 주간 박스오피스({show_display}) 자동 집계 데이터입니다."
+        log(f"Fetched {len(items)} movie items from KOBIS ({show_display}).")
         return items, date_str, source_note
     except Exception as exc:
         log(f"KOBIS fetch failed safely: {exc}")
@@ -222,7 +381,10 @@ def fetch_kobis_movies(
 
 
 def fetch_aladin_books(
-    ttb_key: str, prev_items: list[dict[str, Any]], now_kst: dt.datetime
+    ttb_key: str,
+    prev_items: list[dict[str, Any]],
+    now_kst: dt.datetime,
+    source_changed: bool = False,
 ) -> tuple[list[dict[str, Any]], str, str] | None:
     if not ttb_key:
         log("ALADIN_TTB_KEY not set — preserving existing book rankings.")
@@ -264,7 +426,9 @@ def fetch_aladin_books(
             desc = (row.get("description") or "").strip()
             link = (row.get("link") or "").strip()
 
-            change_type, change_text = compute_rank_change(title, rank, prev_by_title)
+            change_type, change_text = compute_rank_change(
+                title, rank, prev_by_title, allow_compare=not source_changed
+            )
             existing = prev_detail_by_title.get(normalize_title(title))
             creator_str = f"{author} · {publisher}" if publisher else author
 
@@ -289,7 +453,9 @@ def fetch_aladin_books(
 
         if len(items) < 5:
             return None
-        date_str = f"알라딘 베스트셀러 {now_kst.strftime('%Y.%m.%d')} 기준"
+        # The label ("책 · 알라딘") already carries the source name; keep the
+        # date caption to a plain YYYY.MM.DD period.
+        date_str = f"{now_kst.strftime('%Y.%m.%d')} 기준"
         source_note = f"알라딘 Open API 종합 베스트셀러({now_kst.strftime('%Y.%m.%d')} KST 수집) 자동 집계 데이터입니다."
         log(f"Fetched {len(items)} book items from Aladin.")
         return items, date_str, source_note
@@ -299,7 +465,9 @@ def fetch_aladin_books(
 
 
 def fetch_apple_music_songs(
-    prev_items: list[dict[str, Any]], now_kst: dt.datetime
+    prev_items: list[dict[str, Any]],
+    now_kst: dt.datetime,
+    source_changed: bool = False,
 ) -> tuple[list[dict[str, Any]], str, str] | None:
     try:
         data = http_get_json(APPLE_MUSIC_RSS_URL)
@@ -321,14 +489,20 @@ def fetch_apple_music_songs(
                 continue
             genres = row.get("genres") or []
             genre = genres[0].get("name") if genres and isinstance(genres[0], dict) else "K-POP / 음원"
-            release = (row.get("releaseDate") or "").strip()
+            release = extract_release_date(row.get("releaseDate"))
             link = (row.get("url") or "").strip()
 
-            change_type, change_text = compute_rank_change(title, rank, prev_by_title)
+            change_type, change_text = compute_rank_change(
+                title, rank, prev_by_title, allow_compare=not source_changed
+            )
             existing = prev_detail_by_title.get(normalize_title(title))
             metrics = [f"Apple Music KR {rank}위"]
             if release:
                 metrics.append(f"발매 {release}")
+
+            default_deep = f"{artist}의 곡으로 Apple Music Korea Most Played 공식 RSS({updated}) 기준 {rank}위입니다."
+            if release:
+                default_deep += f" {release} 발매 이후 꾸준히 재생되고 있습니다."
 
             items.append(
                 {
@@ -341,9 +515,9 @@ def fetch_apple_music_songs(
                     "creator": artist,
                     "genre": genre,
                     "metrics": metrics,
-                    "why": (existing or {}).get("why") or f"한국 Apple Music 인기 곡 차트({updated})에서 {rank}위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
-                    "comment": (existing or {}).get("comment") or "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
-                    "deep": (existing or {}).get("deep") or f"{artist}의 곡으로 Apple Music Korea Most Played 공식 RSS({updated}) 기준 {rank}위입니다.",
+                    "why": (existing or {}).get("why") or music_why_template(rank, updated),
+                    "comment": (existing or {}).get("comment") or music_comment_template(rank, genre, release, now_kst),
+                    "deep": (existing or {}).get("deep") or default_deep,
                     "query": f"{artist} {title}",
                     "url": link if link.startswith("http") else "",
                 }
@@ -351,7 +525,9 @@ def fetch_apple_music_songs(
 
         if len(items) < 5:
             return None
-        date_str = f"Apple Music KR {updated} 기준"
+        # The label ("음악 · Apple Music KR") already carries the source name, so
+        # the date caption only needs the YYYY.MM.DD date and 기준 wording.
+        date_str = f"{updated} 기준"
         source_note = f"한국 Apple Music 공식 Most Played Top Songs RSS({updated}) 자동 집계 데이터입니다."
         log(f"Fetched {len(items)} music items from Apple Music KR RSS.")
         return items, date_str, source_note
@@ -493,9 +669,17 @@ def main() -> int:
     updated_categories: list[str] = []
 
     # 1. Movie (KOBIS Open API)
-    movie_res = fetch_kobis_movies(os.getenv("KOBIS_API_KEY", "").strip(), by_cat["movie"], now_kst)
+    movie_meta = category_meta.get("movie") or {}
+    movie_source_changed = source_label_changed(movie_meta.get("label"), KOBIS_LABEL)
+    movie_res = fetch_kobis_movies(
+        os.getenv("KOBIS_API_KEY", "").strip(),
+        by_cat["movie"],
+        now_kst,
+        source_changed=movie_source_changed,
+    )
     if movie_res:
         by_cat["movie"], date_str, source_note = movie_res
+        category_meta["movie"]["label"] = KOBIS_LABEL
         category_meta["movie"]["date"] = date_str
         category_meta["movie"]["sourceNote"] = source_note
         updated_categories.append("영화(KOBIS)")
@@ -507,15 +691,25 @@ def main() -> int:
         if ott_items != by_cat["ott"]:
             by_cat["ott"] = ott_items
             if ott_date:
-                category_meta["ott"]["date"] = ott_date
+                category_meta["ott"]["date"] = normalize_display_date(
+                    ott_date, category_meta["ott"].get("label", "")
+                )
             if ott_note:
                 category_meta["ott"]["sourceNote"] = ott_note
             updated_categories.append("OTT(수동)")
 
     # 3. Book (Aladin Open API)
-    book_res = fetch_aladin_books(os.getenv("ALADIN_TTB_KEY", "").strip(), by_cat["book"], now_kst)
+    book_meta = category_meta.get("book") or {}
+    book_source_changed = source_label_changed(book_meta.get("label"), ALADIN_LABEL)
+    book_res = fetch_aladin_books(
+        os.getenv("ALADIN_TTB_KEY", "").strip(),
+        by_cat["book"],
+        now_kst,
+        source_changed=book_source_changed,
+    )
     if book_res:
         by_cat["book"], date_str, source_note = book_res
+        category_meta["book"]["label"] = ALADIN_LABEL
         category_meta["book"]["date"] = date_str
         category_meta["book"]["sourceNote"] = source_note
         updated_categories.append("책(알라딘)")
@@ -523,7 +717,11 @@ def main() -> int:
     # 4. Music (Apple Music KR RSS - public, no key required)
     music_enabled = os.getenv("SKIP_APPLE_MUSIC", "").lower() not in ("1", "true", "yes")
     if music_enabled:
-        music_res = fetch_apple_music_songs(by_cat["music"], now_kst)
+        music_meta = category_meta.get("music") or {}
+        music_source_changed = source_label_changed(music_meta.get("label"), APPLE_MUSIC_LABEL)
+        music_res = fetch_apple_music_songs(
+            by_cat["music"], now_kst, source_changed=music_source_changed
+        )
         if music_res:
             by_cat["music"], date_str, source_note = music_res
             category_meta["music"]["date"] = date_str
@@ -551,11 +749,16 @@ def main() -> int:
     meta["dateBadge"] = f"{now_kst.strftime('%Y.%m.%d')} KST 기준 · 4개 부문 {len(merged_rankings)}선"
     if new_verdict:
         meta["trendVerdict"] = new_verdict
-    meta["sourcesSummary"] = " · ".join(
-        f"{category_meta[c]['label']}({category_meta[c]['date']})"
-        for c in ("movie", "ott", "book", "music")
-        if c in category_meta
-    )
+    # Keep the "전체 하이라이트" date in sync on every auto update.
+    if isinstance(category_meta.get("all"), dict):
+        category_meta["all"]["date"] = f"기준일: {now_kst.strftime('%Y.%m.%d')} KST 기준"
+    # Normalize every category date caption so the footer never repeats the
+    # source name (e.g. "KOBIS(KOBIS 2026.12.20 기준)") and uses YYYY.MM.DD.
+    for cat in ("movie", "ott", "book", "music"):
+        cm = category_meta.get(cat)
+        if isinstance(cm, dict) and cm.get("date"):
+            cm["date"] = normalize_display_date(cm.get("date"), str(cm.get("label") or ""))
+    meta["sourcesSummary"] = build_sources_summary(category_meta)
 
     output = {
         "meta": meta,
