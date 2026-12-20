@@ -6,12 +6,12 @@
     "updatedAt": "2026-12-21T06:03:42+09:00",
     "dateBadge": "2026.12.21 KST 기준 · 4개 부문 40선",
     "trendVerdict": "‘듄스데이’ 극장 격돌부터 생성형 AI 보컬의 사상 첫 1위·13년 만의 역주행·AI 시대 인문학 열풍까지, 매체의 경계가 허물어진 연말 문화 지도입니다.",
-    "disclaimer": "본 페이지는 공개된 공식 차트·보도 자료를 바탕으로 재구성한 주간 큐레이션 서비스입니다. 집계 시점 및 플랫폼 기준에 따라 실제 순위는 변동될 수 있으며, 확인되지 않은 매출·판매부수 수치는 임의로 기재하지 않았습니다. 제휴 링크 슬롯은 실제 트래킹 ID가 없는 안내용 버튼입니다.",
-    "sourcesSummary": "영화 · KOBIS(KOBIS 2026.12.20 기준) · OTT · 키노라이츠(키노라이츠 2026.12.20 기준) · 책 · 교보문고(2026.12.10~12.16 집계 (12.18 발표)) · 음악 · 멜론(Apple Music KR Sun, 20 De 기준)",
+    "disclaimer": "본 페이지는 공개된 공식 차트·보도 자료를 바탕으로 재구성한 주간 큐레이션 서비스입니다. 집계 시점 및 플랫폼 기준에 따라 실제 순위는 변동될 수 있으며, 확인되지 않은 매출·판매부수 수치는 임의로 기재하지 않았습니다.",
+    "sourcesSummary": "영화 · KOBIS(KOBIS 2026.12.20 기준) · OTT · 키노라이츠(키노라이츠 2026.12.20 기준) · 책 · 교보문고(2026.12.10~12.16 집계 (12.18 발표)) · 음악 · Apple Music KR(Apple Music KR 2026-12-20 기준)",
     "officialLinks": [
       {
         "label": "KOBIS 박스오피스",
-        "url": "https://www.kobiz.or.kr/new/kor/01_bizmatching/boxoffice/boxoffice.jsp"
+        "url": "https://www.kobis.or.kr/kobis/business/stat/boxs/findDailyBoxOfficeList.do"
       },
       {
         "label": "키노라이츠 랭킹",
@@ -22,12 +22,8 @@
         "url": "https://www.kyobobook.co.kr/"
       },
       {
-        "label": "멜론 주간 차트",
-        "url": "https://www.melon.com/chart/week/index.htm"
-      },
-      {
-        "label": "써클차트",
-        "url": "https://circlechart.kr/"
+        "label": "Apple Music KR 차트",
+        "url": "https://music.apple.com/kr/new/top-charts"
       }
     ]
   },
@@ -36,8 +32,8 @@
       "label": "전체 하이라이트",
       "title": "이번 주 4개 부문 핵심 랭킹 한눈에 보기",
       "date": "기준일: 2026.12.20~21 KST",
-      "sourceNote": "영화(KOBIS) · OTT(키노라이츠 넷플릭스) · 책(교보문고 종합) · 음악(멜론 주간) 각 부문 TOP 3 하이라이트를 모아 보여드립니다. 개별 탭에서 전체 1~10위를 확인하세요.",
-      "chartUrl": "https://www.kobiz.or.kr/new/kor/01_bizmatching/boxoffice/boxoffice.jsp",
+      "sourceNote": "영화(KOBIS) · OTT(키노라이츠 넷플릭스) · 책(교보문고 종합) · 음악(Apple Music KR) 각 부문 TOP 3 하이라이트를 모아 보여드립니다. 개별 탭에서 전체 1~10위를 확인하세요.",
+      "chartUrl": "https://www.kobis.or.kr/kobis/business/stat/boxs/findDailyBoxOfficeList.do",
       "icon": "layout-grid",
       "affiliateText": "VOD·도서·음원 보러가기"
     },
@@ -46,7 +42,7 @@
       "title": "극장가 주말·일일 박스오피스 TOP 10",
       "date": "KOBIS 2026.12.20 기준",
       "sourceNote": "영화진흥위원회 영화관입장권 통합전산망(KOBIS) 12월 20일 일일 박스오피스 순위와 언론 보도 누적 관객 수 기준입니다.",
-      "chartUrl": "https://www.kobiz.or.kr/new/kor/01_bizmatching/boxoffice/boxoffice.jsp",
+      "chartUrl": "https://www.kobis.or.kr/kobis/business/stat/boxs/findDailyBoxOfficeList.do",
       "icon": "film",
       "affiliateText": "예매처·VOD 보러가기 (제휴 슬롯)"
     },
@@ -69,11 +65,11 @@
       "affiliateText": "도서 구매처 보기 (제휴 슬롯)"
     },
     "music": {
-      "label": "음악 · 멜론",
-      "title": "멜론 주간 차트 TOP 10",
-      "date": "Apple Music KR Sun, 20 De 기준",
-      "sourceNote": "한국 Apple Music 공식 Most Played Top Songs RSS(Sun, 20 De) 자동 집계 데이터입니다.",
-      "chartUrl": "https://www.melon.com/chart/week/index.htm",
+      "label": "음악 · Apple Music KR",
+      "title": "Apple Music KR 인기곡 TOP 10",
+      "date": "Apple Music KR 2026-12-20 기준",
+      "sourceNote": "한국 Apple Music 공식 Most Played Top Songs RSS(2026-12-20) 자동 집계 데이터입니다.",
+      "chartUrl": "https://music.apple.com/kr/new/top-charts",
       "icon": "music",
       "affiliateText": "음원·OST 듣기 (제휴 슬롯)"
     }
@@ -83,22 +79,22 @@
       "id": "pair-1",
       "theme": "AI 시대, 인간다움의 좌표",
       "tag": "COMBO 01 · TREND",
-      "reason": "기술이 인간의 자리까지 넘어온 2026년 12월, AI 보컬의 1위 곡을 들으며 AI 시대의 인문학을 읽고 대작 드라마로 감정선을 확인하는 지금 가장 동시대적인 조합.",
+      "reason": "기술이 인간의 자리까지 넘어온 2026년 12월, AI 보컬의 화제곡을 들으며 AI 시대의 인문학을 읽고 대작 드라마로 감정선을 확인하는 지금 가장 동시대적인 조합.",
       "itemIds": [
         "ott-1",
         "book-2",
-        "music-1"
+        "music-6"
       ]
     },
     {
       "id": "pair-2",
       "theme": "거대한 서사와 사막의 철학",
       "tag": "COMBO 02 · IMMERSION",
-      "reason": "운명과 구원을 묻는 〈듄: 파트 3〉의 여운을 헤세의 〈싯다르타〉로 깊게 곱씹고, 최유리의 고요한 발라드로 생각을 정리하는 몰입의 밤.",
+      "reason": "운명과 구원을 묻는 〈듄: 파트 3〉의 여운을 헤세의 〈싯다르타〉로 깊게 곱씹고, 코드 쿤스트 & 정국의 곡으로 생각을 정리하는 몰입의 밤.",
       "itemIds": [
         "movie-2",
         "book-4",
-        "music-6"
+        "music-3"
       ]
     },
     {
@@ -109,7 +105,7 @@
       "itemIds": [
         "movie-10",
         "book-10",
-        "music-2"
+        "music-1"
       ]
     }
   ],
@@ -670,9 +666,9 @@
         "Apple Music KR 1위",
         "발매 2013-10-17"
       ],
-      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 1위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 1위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
       "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
-      "deep": "베스티의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 1위입니다.",
+      "deep": "베스티의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 1위입니다.",
       "query": "베스티 Love Options",
       "url": "https://music.apple.com/kr/album/love-options/913802950?i=913803072"
     },
@@ -689,9 +685,9 @@
         "Apple Music KR 2위",
         "발매 2026-10-26"
       ],
-      "why": "음악중심 2주 연속 1위(통산 5관왕)와 써클 소셜차트 3.0 7주 연속 1위로 글로벌 화제성 최상위를 유지 중이다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 2위를 기록하며 직전 주 대비 한 계단 상승했습니다. 강렬한 훅과 숏폼 챌린지가 꾸준히 회자되는 곡입니다.",
       "comment": "강렬한 훅과 숏폼 챌린지가 만나 여전히 뜨거운 4세대 대표 음원 파워.",
-      "deep": "써클차트 디지털 부문 2위(14,179,093점)를 기록하며 12월 연말 음원 전쟁의 한 축을 담당하고 있다.",
+      "deep": "아일릿의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 2위입니다. 2026-10-26 발매 이후 꾸준한 재생을 이어가고 있습니다.",
       "query": "아일릿 체포하겠어",
       "url": "https://music.apple.com/kr/album/%EC%B2%B4%ED%8F%AC%ED%95%98%EA%B2%A0%EC%96%B4/6818511623?i=6818511627"
     },
@@ -708,9 +704,9 @@
         "Apple Music KR 3위",
         "발매 2026-12-03"
       ],
-      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 3위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 3위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
       "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
-      "deep": "코드 쿤스트 & 정국의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 3위입니다.",
+      "deep": "코드 쿤스트 & 정국의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 3위입니다.",
       "query": "코드 쿤스트 & 정국 Love is Blind",
       "url": "https://music.apple.com/kr/album/love-is-blind/6841269747?i=6841269754"
     },
@@ -727,9 +723,9 @@
         "Apple Music KR 4위",
         "발매 2026-10-13"
       ],
-      "why": "쇼케이팝 1위와 써클 디지털 3위(13,488,171점)를 기록하며 Z세대 중심의 중독성 있는 롱런을 이어간다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 4위를 기록하며 Z세대 중심의 중독성 있는 롱런을 이어가고 있습니다.",
       "comment": "귀에 감기는 신스 사운드와 세련된 비트. 연말 드라이브·운동 플레이리스트 필수 트랙.",
-      "deep": "멜론 주간과 실시간 TOP100 모두 4위권을 단단히 지키며 신흥 강자로서의 존재감을 확고히 했다.",
+      "deep": "A2O & A2O LITE의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 4위입니다. 2026-10-13 발매 이후 꾸준히 상위권 재생을 유지하고 있습니다.",
       "query": "A2O & A2O LITE NEON",
       "url": "https://music.apple.com/kr/album/neon/6820428726?i=6820428730"
     },
@@ -746,9 +742,9 @@
         "Apple Music KR 5위",
         "발매 2026-07-23"
       ],
-      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 5위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 5위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
       "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
-      "deep": "aespa의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 5위입니다.",
+      "deep": "aespa의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 5위입니다.",
       "query": "aespa KISS N TELL",
       "url": "https://music.apple.com/kr/album/kiss-n-tell/6790439170?i=6790439171"
     },
@@ -765,9 +761,9 @@
         "Apple Music KR 6위",
         "발매 2026-06-23"
       ],
-      "why": "생성형 AI 기술로 보컬을 구현한 곡 사상 첫 주간 1위 기록. 써클차트 디지털·스트리밍·노래방 등 7개 부문을 석권했다.",
+      "why": "생성형 AI 기술로 보컬을 구현한 곡으로, 한국 Apple Music 인기 곡 차트(2026-12-20)에서 6위에 올랐습니다.",
       "comment": "2026년 가요계를 관통하는 가장 놀라운 장면. 연말이 되니 가사 한 줄이 더 깊게 박힌다.",
-      "deep": "지난 6월 발매 이후 입소문을 타며 정상에 오른 뒤 멜론 주간·TOP100 1위를 동시 수성 중이다. 써클지수 18,789,681점으로 디지털 부문 압도적 1위를 기록했다.",
+      "deep": "머무르의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 6위입니다. 2026-06-23 발매 이후 입소문을 타며 꾸준히 재생되고 있습니다.",
       "query": "머무르 꿈꾸던 어른이 되었나요?",
       "url": "https://music.apple.com/kr/album/%EA%BF%88%EA%BE%B8%EB%8D%98-%EC%96%B4%EB%A5%B8%EC%9D%B4-%EB%90%98%EC%97%88%EB%82%98%EC%9A%94/6781521706?i=6781521710"
     },
@@ -784,9 +780,9 @@
         "Apple Music KR 7위",
         "발매 2026-11-03"
       ],
-      "why": "12월 아이돌그룹 브랜드평판 1위(7,314,194점)의 저력과 함께 4곡을 동시에 TOP 11에 올렸다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 7위를 기록하며 12월 대세 걸그룹의 존재감을 이어가고 있습니다.",
       "comment": "단독콘서트와 전국투어 매진 행렬이 그대로 음원 차트 지배력으로 이어지는 중.",
-      "deep": "리센느는 〈With〉 5위, 〈LOVE ATTACK〉 8위, 〈백화요란〉 9위, 〈Deja Vu〉 11위까지 차트를 수놓으며 12월 대세 걸그룹임을 입증했다.",
+      "deep": "리센느의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 7위입니다. 2026-11-03 발매 이후 꾸준한 재생을 이어가고 있습니다.",
       "query": "리센느 With",
       "url": "https://music.apple.com/kr/album/with/6828335122?i=6828335406"
     },
@@ -803,9 +799,9 @@
         "Apple Music KR 8위",
         "발매 2022-09-15"
       ],
-      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 8위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 8위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
       "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
-      "deep": "검정치마의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 8위입니다.",
+      "deep": "검정치마의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 8위입니다.",
       "query": "검정치마 Ling Ling",
       "url": "https://music.apple.com/kr/album/ling-ling/1644821406?i=1644821665"
     },
@@ -822,9 +818,9 @@
         "Apple Music KR 9위",
         "발매 2026-04-20"
       ],
-      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 9위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 9위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
       "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
-      "deep": "코르티스의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 9위입니다.",
+      "deep": "코르티스의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 9위입니다.",
       "query": "코르티스 REDRED",
       "url": "https://music.apple.com/kr/album/redred/1887671065?i=1887671067"
     },
@@ -841,9 +837,9 @@
         "Apple Music KR 10위",
         "발매 2026-05-11"
       ],
-      "why": "한국 Apple Music 인기 곡 차트(Sun, 20 De)에서 10위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+      "why": "한국 Apple Music 인기 곡 차트(2026-12-20)에서 10위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
       "comment": "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
-      "deep": "NMIXX의 곡으로 Apple Music Korea Most Played 공식 RSS(Sun, 20 De) 기준 10위입니다.",
+      "deep": "NMIXX의 곡으로 Apple Music Korea Most Played 공식 RSS(2026-12-20) 기준 10위입니다.",
       "query": "NMIXX Heavy Serenade",
       "url": "https://music.apple.com/kr/album/heavy-serenade/1892954835?i=1892954841"
     }
