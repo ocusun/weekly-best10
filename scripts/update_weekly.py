@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""Weekly Best 10 automatic updater (standard library only).
+
+Updates data/weekly.json safely without overwriting valid data with empty arrays
+when an optional API key is missing or an external endpoint fails.
+
+Supported optional environment variables (set as GitHub Repository Secrets):
+  - KOBIS_API_KEY   : 영화진흥위원회 KOBIS Open API key (weekly/weekend box office)
+  - ALADIN_TTB_KEY  : 알라딘 Open API TTB key (Bestseller Top 10)
+  - GEMINI_API_KEY  : Gemini API key (optional AI commentary & cross-media pairings)
+
+Music uses the public Korea Apple Music Top Songs RSS feed (no API key required).
+OTT uses data/ott_override.json for clean, scraping-free manual curation.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_FILE = ROOT_DIR / "data" / "weekly.json"
+OTT_OVERRIDE_FILE = ROOT_DIR / "data" / "ott_override.json"
+
+KST = dt.timezone(dt.timedelta(hours=9))
+USER_AGENT = "WeeklyBest10Bot/1.0 (+https://github.com)"
+TIMEOUT_SECONDS = 20
+
+APPLE_MUSIC_RSS_URL = (
+    "https://rss.applemarketingtools.com/api/v2/kr/music/most-played/10/songs.json"
+)
+KOBIS_WEEKLY_URL = (
+    "http://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchWeeklyBoxOfficeList.json"
+)
+ALADIN_LIST_URL = "https://www.aladin.co.kr/ttb/api/ItemList.aspx"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+
+def log(msg: str) -> None:
+    print(f"[update_weekly] {msg}", flush=True)
+
+
+def http_get_json(url: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+    if params:
+        sep = "&" if "?" in url else "?"
+        url = f"{url}{sep}{urllib.parse.urlencode(params)}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+        raw = resp.read().decode("utf-8")
+    # Aladin JS output may occasionally have a trailing semicolon.
+    raw = raw.strip().rstrip(";")
+    return json.loads(raw)
+
+
+def http_post_json(url: str, payload: dict[str, Any]) -> dict[str, Any]:
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def kst_issue_label(now_kst: dt.datetime) -> str:
+    # Monday-based week-of-month approximation (e.g., 2026년 12월 3주차)
+    week_num = (now_kst.day - 1) // 7 + 1
+    return f"{now_kst.year}년 {now_kst.month}월 {week_num}주차"
+
+
+def normalize_title(title: str) -> str:
+    return re.sub(r"\s+", "", title).lower()
+
+
+def compute_rank_change(
+    title: str, new_rank: int, prev_map: dict[str, int]
+) -> tuple[str, str]:
+    key = normalize_title(title)
+    if not prev_map or key not in prev_map:
+        return "new", "NEW"
+    prev_rank = prev_map[key]
+    diff = prev_rank - new_rank
+    if diff > 0:
+        return "up", f"▲{diff}"
+    if diff < 0:
+        return "down", f"▼{abs(diff)}"
+    return "steady", "—"
+
+
+def format_int(value: str | int | None) -> str:
+    try:
+        return f"{int(value):,}"
+    except (TypeError, ValueError):
+        return "-"
+
+
+def fetch_kobis_movies(
+    api_key: str, prev_items: list[dict[str, Any]], now_kst: dt.datetime
+) -> tuple[list[dict[str, Any]], str, str] | None:
+    if not api_key:
+        log("KOBIS_API_KEY not set — preserving existing movie rankings.")
+        return None
+
+    # KOBIS weekly box office finalizes previous Mon-Sun on Monday.
+    # Query last Sunday (yesterday if run on Monday 09:00 KST).
+    target_date = (now_kst - dt.timedelta(days=1)).strftime("%Y%m%d")
+    try:
+        data = http_get_json(
+            KOBIS_WEEKLY_URL,
+            {
+                "key": api_key,
+                "targetDt": target_date,
+                "weekGb": "0",  # 0: 주간 (월~일)
+            },
+        )
+        result = data.get("boxOfficeResult") or {}
+        rows = result.get("weeklyBoxOfficeList") or []
+        if len(rows) < 5:
+            log(f"KOBIS returned too few rows ({len(rows)}) — skipping update.")
+            return None
+
+        prev_by_title = {normalize_title(r["title"]): r["rank"] for r in prev_items}
+        prev_detail_by_title = {normalize_title(r["title"]): r for r in prev_items}
+        show_range = result.get("showRange", target_date)
+
+        items: list[dict[str, Any]] = []
+        for idx, row in enumerate(rows[:10], start=1):
+            title = (row.get("movieNm") or "").strip()
+            if not title:
+                continue
+            rank = int(row.get("rank") or idx)
+            open_dt = (row.get("openDt") or "").strip()
+            audi_cnt = format_int(row.get("audiCnt"))
+            audi_acc = format_int(row.get("audiAcc"))
+            sales_share = row.get("salesShare")
+
+            rank_int = int(row.get("rankInten") or 0)
+            old_new = (row.get("rankOldAndNew") or "").upper()
+            if old_new == "NEW":
+                change_type, change_text = "new", "NEW"
+            elif rank_int > 0:
+                change_type, change_text = "up", f"▲{rank_int}"
+            elif rank_int < 0:
+                change_type, change_text = "down", f"▼{abs(rank_int)}"
+            else:
+                change_type, change_text = compute_rank_change(title, rank, prev_by_title)
+
+            existing = prev_detail_by_title.get(normalize_title(title))
+            metrics = [f"주간 관객 {audi_cnt}명", f"누적 {audi_acc}명"]
+            if sales_share:
+                metrics.append(f"점유율 {sales_share}%")
+
+            items.append(
+                {
+                    "id": f"movie-{rank}",
+                    "cat": "movie",
+                    "rank": rank,
+                    "changeType": change_type,
+                    "changeText": change_text,
+                    "title": title,
+                    "creator": (existing or {}).get("creator") or (f"개봉 {open_dt}" if open_dt else "극장 상영작"),
+                    "genre": (existing or {}).get("genre") or "영화",
+                    "metrics": metrics,
+                    "why": (existing or {}).get("why") or f"KOBIS 주간 박스오피스 집계({show_range}) 기준 주간 관객 {audi_cnt}명을 동원했습니다.",
+                    "comment": (existing or {}).get("comment") or "극장가 상위권을 유지하며 꾸준히 관객 선택을 받고 있는 화제작.",
+                    "deep": (existing or {}).get("deep") or f"영화진흥위원회 KOBIS 집계 기간({show_range}) 기준 누적 관객 {audi_acc}명을 기록 중입니다.",
+                    "query": f"{title} 영화",
+                }
+            )
+
+        if len(items) < 5:
+            return None
+        date_str = f"KOBIS {show_range} 주간 기준"
+        source_note = f"영화진흥위원회 KOBIS Open API 주간 박스오피스({show_range}) 자동 집계 데이터입니다."
+        log(f"Fetched {len(items)} movie items from KOBIS ({show_range}).")
+        return items, date_str, source_note
+    except Exception as exc:
+        log(f"KOBIS fetch failed safely: {exc}")
+        return None
+
+
+def fetch_aladin_books(
+    ttb_key: str, prev_items: list[dict[str, Any]], now_kst: dt.datetime
+) -> tuple[list[dict[str, Any]], str, str] | None:
+    if not ttb_key:
+        log("ALADIN_TTB_KEY not set — preserving existing book rankings.")
+        return None
+
+    try:
+        data = http_get_json(
+            ALADIN_LIST_URL,
+            {
+                "ttbkey": ttb_key,
+                "QueryType": "Bestseller",
+                "MaxResults": 10,
+                "start": 1,
+                "SearchTarget": "Book",
+                "output": "JS",
+                "Version": "20131101",
+            },
+        )
+        rows = data.get("item") or []
+        if len(rows) < 5:
+            log(f"Aladin returned too few rows ({len(rows)}) — skipping update.")
+            return None
+
+        prev_by_title = {normalize_title(r["title"]): r["rank"] for r in prev_items}
+        prev_detail_by_title = {normalize_title(r["title"]): r for r in prev_items}
+
+        items: list[dict[str, Any]] = []
+        for idx, row in enumerate(rows[:10], start=1):
+            raw_title = (row.get("title") or "").strip()
+            # Keep concise title before " - " subtitle when very long
+            title = raw_title.split(" - ")[0].strip() if " - " in raw_title else raw_title
+            if not title:
+                continue
+            rank = int(row.get("bestRank") or idx)
+            author = (row.get("author") or "").strip()
+            publisher = (row.get("publisher") or "").strip()
+            category_name = (row.get("categoryName") or "도서").split(">")
+            genre = category_name[1].strip() if len(category_name) > 1 else category_name[0].strip()
+            desc = (row.get("description") or "").strip()
+            link = (row.get("link") or "").strip()
+
+            change_type, change_text = compute_rank_change(title, rank, prev_by_title)
+            existing = prev_detail_by_title.get(normalize_title(title))
+            creator_str = f"{author} · {publisher}" if publisher else author
+
+            items.append(
+                {
+                    "id": f"book-{rank}",
+                    "cat": "book",
+                    "rank": rank,
+                    "changeType": change_type,
+                    "changeText": change_text,
+                    "title": title,
+                    "creator": creator_str or "국내도서",
+                    "genre": genre or "도서",
+                    "metrics": [f"알라딘 베스트 {rank}위", publisher or "종합 베스트셀러"],
+                    "why": (existing or {}).get("why") or (desc[:90] + ("…" if len(desc) > 90 else "") if desc else "알라딘 주간 베스트셀러 상위권에 오른 화제작입니다."),
+                    "comment": (existing or {}).get("comment") or "독자 반응이 빠르게 모이며 이번 주 서점가를 대표하는 한 권.",
+                    "deep": (existing or {}).get("deep") or (desc or f"{author} 저자의 작품으로 알라딘 종합 베스트셀러 {rank}위를 기록했습니다."),
+                    "query": f"{title} 책",
+                    "url": link if link.startswith("http") else "",
+                }
+            )
+
+        if len(items) < 5:
+            return None
+        date_str = f"알라딘 베스트셀러 {now_kst.strftime('%Y.%m.%d')} 기준"
+        source_note = f"알라딘 Open API 종합 베스트셀러({now_kst.strftime('%Y.%m.%d')} KST 수집) 자동 집계 데이터입니다."
+        log(f"Fetched {len(items)} book items from Aladin.")
+        return items, date_str, source_note
+    except Exception as exc:
+        log(f"Aladin fetch failed safely: {exc}")
+        return None
+
+
+def fetch_apple_music_songs(
+    prev_items: list[dict[str, Any]], now_kst: dt.datetime
+) -> tuple[list[dict[str, Any]], str, str] | None:
+    try:
+        data = http_get_json(APPLE_MUSIC_RSS_URL)
+        feed = data.get("feed") or {}
+        rows = feed.get("results") or []
+        if len(rows) < 5:
+            log(f"Apple Music RSS returned too few rows ({len(rows)}) — skipping update.")
+            return None
+
+        prev_by_title = {normalize_title(r["title"]): r["rank"] for r in prev_items}
+        prev_detail_by_title = {normalize_title(r["title"]): r for r in prev_items}
+        updated = (feed.get("updated") or now_kst.strftime("%Y-%m-%d"))[:10]
+
+        items: list[dict[str, Any]] = []
+        for rank, row in enumerate(rows[:10], start=1):
+            title = (row.get("name") or "").strip()
+            artist = (row.get("artistName") or "").strip()
+            if not title:
+                continue
+            genres = row.get("genres") or []
+            genre = genres[0].get("name") if genres and isinstance(genres[0], dict) else "K-POP / 음원"
+            release = (row.get("releaseDate") or "").strip()
+            link = (row.get("url") or "").strip()
+
+            change_type, change_text = compute_rank_change(title, rank, prev_by_title)
+            existing = prev_detail_by_title.get(normalize_title(title))
+            metrics = [f"Apple Music KR {rank}위"]
+            if release:
+                metrics.append(f"발매 {release}")
+
+            items.append(
+                {
+                    "id": f"music-{rank}",
+                    "cat": "music",
+                    "rank": rank,
+                    "changeType": change_type,
+                    "changeText": change_text,
+                    "title": title,
+                    "creator": artist,
+                    "genre": genre,
+                    "metrics": metrics,
+                    "why": (existing or {}).get("why") or f"한국 Apple Music 인기 곡 차트({updated})에서 {rank}위를 기록하며 높은 스트리밍 화력을 이어가고 있습니다.",
+                    "comment": (existing or {}).get("comment") or "지금 가장 많이 재생되는 플레이리스트 상위권 트랙.",
+                    "deep": (existing or {}).get("deep") or f"{artist}의 곡으로 Apple Music Korea Most Played 공식 RSS({updated}) 기준 {rank}위입니다.",
+                    "query": f"{artist} {title}",
+                    "url": link if link.startswith("http") else "",
+                }
+            )
+
+        if len(items) < 5:
+            return None
+        date_str = f"Apple Music KR {updated} 기준"
+        source_note = f"한국 Apple Music 공식 Most Played Top Songs RSS({updated}) 자동 집계 데이터입니다."
+        log(f"Fetched {len(items)} music items from Apple Music KR RSS.")
+        return items, date_str, source_note
+    except Exception as exc:
+        log(f"Apple Music RSS fetch failed safely: {exc}")
+        return None
+
+
+def load_ott_override() -> tuple[list[dict[str, Any]], str | None, str | None] | None:
+    if not OTT_OVERRIDE_FILE.exists():
+        log("data/ott_override.json not found — preserving existing OTT list.")
+        return None
+    try:
+        override = json.loads(OTT_OVERRIDE_FILE.read_text(encoding="utf-8"))
+        items = override.get("items") or []
+        if not isinstance(items, list) or len(items) == 0:
+            log("data/ott_override.json has no items — preserving existing OTT list.")
+            return None
+        # Ensure normalized ids and cat
+        normalized: list[dict[str, Any]] = []
+        for idx, item in enumerate(items[:10], start=1):
+            copy_item = dict(item)
+            copy_item["cat"] = "ott"
+            copy_item["rank"] = int(copy_item.get("rank") or idx)
+            copy_item["id"] = f"ott-{copy_item['rank']}"
+            normalized.append(copy_item)
+        log(f"Loaded {len(normalized)} OTT items from data/ott_override.json.")
+        return normalized, override.get("date"), override.get("sourceNote")
+    except Exception as exc:
+        log(f"Failed to read ott_override.json safely: {exc}")
+        return None
+
+
+def enrich_with_gemini(
+    api_key: str,
+    rankings: list[dict[str, Any]],
+    current_pairings: list[dict[str, Any]],
+    issue_label: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str | None]:
+    if not api_key:
+        log("GEMINI_API_KEY not set — skipping AI commentary enrichment.")
+        return rankings, current_pairings, None
+
+    summary_lines = [
+        f"{r['id']} | {r['cat']} {r['rank']}위 [{r['changeText']}] | {r['title']} ({r['creator']})"
+        for r in rankings
+    ]
+    prompt = f"""당신은 한국어 럭셔리 문화 매거진 '주간 베스트 10' 에디터입니다.
+이번 호: {issue_label}
+
+아래 40개 순위 데이터를 보고 다음 JSON만 순수하게 반환하세요(코드블록·설명 금지).
+{{
+  "trendVerdict": "이번 주 영화·OTT·책·음악 흐름을 관통하는 한 줄 총평 (70자 이내)",
+  "pairings": [
+    {{
+      "id": "pair-1",
+      "theme": "테마 제목",
+      "tag": "COMBO 01 · TREND",
+      "reason": "왜 이 3개 조합이 잘 어울리는지 1문장",
+      "itemIds": ["movie-1 또는 ott-1", "book-1", "music-1"]
+    }},
+    ...총 3개
+  ],
+  "notes": {{
+    "item_id": {{"why": "왜 떴을까 1줄", "comment": "10초 코멘트 1줄"}}
+  }}
+}}
+주의:
+- 사실이 확실하지 않은 매출액·관객수·판매부수는 절대 지어내지 마세요.
+- itemIds에는 아래 목록에 존재하는 실제 id만 사용하세요.
+
+[순위 목록]
+{chr(10).join(summary_lines)}
+"""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={urllib.parse.quote(api_key)}"
+    try:
+        resp = http_post_json(
+            url,
+            {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.6},
+            },
+        )
+        text = resp["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(text)
+
+        valid_ids = {r["id"] for r in rankings}
+        notes = parsed.get("notes") or {}
+        if isinstance(notes, dict):
+            for r in rankings:
+                n = notes.get(r["id"])
+                if isinstance(n, dict):
+                    if isinstance(n.get("why"), str) and n["why"].strip():
+                        r["why"] = n["why"].strip()
+                    if isinstance(n.get("comment"), str) and n["comment"].strip():
+                        r["comment"] = n["comment"].strip()
+
+        new_pairings: list[dict[str, Any]] = []
+        for idx, p in enumerate((parsed.get("pairings") or [])[:3], start=1):
+            ids = [i for i in (p.get("itemIds") or []) if i in valid_ids]
+            if len(ids) == 3 and p.get("theme") and p.get("reason"):
+                new_pairings.append(
+                    {
+                        "id": f"pair-{idx}",
+                        "theme": str(p["theme"]).strip(),
+                        "tag": str(p.get("tag") or f"COMBO 0{idx}").strip(),
+                        "reason": str(p["reason"]).strip(),
+                        "itemIds": ids,
+                    }
+                )
+        final_pairings = new_pairings if len(new_pairings) == 3 else current_pairings
+        verdict = parsed.get("trendVerdict")
+        final_verdict = verdict.strip() if isinstance(verdict, str) and verdict.strip() else None
+        log("Gemini enrichment completed successfully.")
+        return rankings, final_pairings, final_verdict
+    except Exception as exc:
+        log(f"Gemini enrichment failed safely: {exc}")
+        return rankings, current_pairings, None
+
+
+def main() -> int:
+    if not DATA_FILE.exists():
+        log(f"ERROR: {DATA_FILE} does not exist.")
+        return 1
+
+    current = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    now_kst = dt.datetime.now(KST)
+    issue_label = kst_issue_label(now_kst)
+
+    prev_rankings: list[dict[str, Any]] = current.get("rankings") or []
+    by_cat: dict[str, list[dict[str, Any]]] = {
+        "movie": [r for r in prev_rankings if r.get("cat") == "movie"],
+        "ott": [r for r in prev_rankings if r.get("cat") == "ott"],
+        "book": [r for r in prev_rankings if r.get("cat") == "book"],
+        "music": [r for r in prev_rankings if r.get("cat") == "music"],
+    }
+    category_meta = dict(current.get("categoryMeta") or {})
+    meta = dict(current.get("meta") or {})
+    updated_categories: list[str] = []
+
+    # 1. Movie (KOBIS Open API)
+    movie_res = fetch_kobis_movies(os.getenv("KOBIS_API_KEY", "").strip(), by_cat["movie"], now_kst)
+    if movie_res:
+        by_cat["movie"], date_str, source_note = movie_res
+        category_meta["movie"]["date"] = date_str
+        category_meta["movie"]["sourceNote"] = source_note
+        updated_categories.append("영화(KOBIS)")
+
+    # 2. OTT (Manual override JSON)
+    ott_res = load_ott_override()
+    if ott_res:
+        ott_items, ott_date, ott_note = ott_res
+        if ott_items != by_cat["ott"]:
+            by_cat["ott"] = ott_items
+            if ott_date:
+                category_meta["ott"]["date"] = ott_date
+            if ott_note:
+                category_meta["ott"]["sourceNote"] = ott_note
+            updated_categories.append("OTT(수동)")
+
+    # 3. Book (Aladin Open API)
+    book_res = fetch_aladin_books(os.getenv("ALADIN_TTB_KEY", "").strip(), by_cat["book"], now_kst)
+    if book_res:
+        by_cat["book"], date_str, source_note = book_res
+        category_meta["book"]["date"] = date_str
+        category_meta["book"]["sourceNote"] = source_note
+        updated_categories.append("책(알라딘)")
+
+    # 4. Music (Apple Music KR RSS - public, no key required)
+    music_enabled = os.getenv("SKIP_APPLE_MUSIC", "").lower() not in ("1", "true", "yes")
+    if music_enabled:
+        music_res = fetch_apple_music_songs(by_cat["music"], now_kst)
+        if music_res:
+            by_cat["music"], date_str, source_note = music_res
+            category_meta["music"]["date"] = date_str
+            category_meta["music"]["sourceNote"] = source_note
+            updated_categories.append("음악(Apple Music KR)")
+
+    if not updated_categories:
+        log("No live feeds updated. Keeping data/weekly.json untouched.")
+        return 0
+
+    merged_rankings = by_cat["movie"] + by_cat["ott"] + by_cat["book"] + by_cat["music"]
+    pairings = current.get("pairings") or []
+
+    # 5. Optional Gemini commentary & pairing refresh
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    merged_rankings, pairings, new_verdict = enrich_with_gemini(
+        gemini_key, merged_rankings, pairings, issue_label
+    )
+
+    meta["issueLabel"] = issue_label
+    meta["updatedAt"] = now_kst.isoformat(timespec="seconds")
+    meta["dateBadge"] = f"{now_kst.strftime('%Y.%m.%d')} KST 기준 · 4개 부문 {len(merged_rankings)}선"
+    if new_verdict:
+        meta["trendVerdict"] = new_verdict
+    meta["sourcesSummary"] = " · ".join(
+        f"{category_meta[c]['label']}({category_meta[c]['date']})"
+        for c in ("movie", "ott", "book", "music")
+        if c in category_meta
+    )
+
+    output = {
+        "meta": meta,
+        "categoryMeta": category_meta,
+        "pairings": pairings,
+        "rankings": merged_rankings,
+    }
+
+    # Atomic write
+    tmp_file = DATA_FILE.with_suffix(".json.tmp")
+    tmp_file.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_file.replace(DATA_FILE)
+
+    log(f"Updated data/weekly.json successfully ({', '.join(updated_categories)}).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

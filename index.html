@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주간 베스트 10 — 영화·OTT·책·음악 큐레이션</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F3EC',
+            ivoryDark: '#EFE9DE',
+            navy: '#1B2A4A',
+            navySoft: '#273A63',
+            gold: '#C9A25B',
+            goldDeep: '#A8823D',
+            goldTint: '#F4ECDC',
+            ink: '#1E2430',
+            muted: '#666E80',
+            line: '#E6DFD2'
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F7F3EC;
+      color: #1E2430;
+      font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .paper-texture {
+      background-image:
+        radial-gradient(rgba(27, 42, 74, 0.03) 0.5px, transparent 0.5px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(247, 243, 236, 0) 240px);
+      background-size: 16px 16px, 100% 100%;
+    }
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E6DFD2;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-2px);
+      border-color: #C9A25B;
+      box-shadow: 0 12px 32px -12px rgba(27, 42, 74, 0.12);
+    }
+    .gold-rule {
+      background: linear-gradient(90deg, #C9A25B 0%, rgba(201, 162, 91, 0.18) 100%);
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter { animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes drawerIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .drawer-panel { animation: drawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel { animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .toast-enter { animation: fadeSlideUp 0.22s ease-out both; }
+    .rank-num { font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="paper-texture min-h-screen flex flex-col">
+
+  <!-- Sticky Top Editorial Bar -->
+  <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-line/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <button id="btnLogoHome" type="button" class="flex items-center gap-2.5 group text-left shrink-0">
+        <span class="w-8 h-8 rounded-full bg-navy text-gold flex items-center justify-center font-serif font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+          10
+        </span>
+        <div class="leading-tight">
+          <p class="text-[11px] font-semibold tracking-[0.2em] text-goldDeep uppercase">Weekly Best 10</p>
+          <p class="text-sm sm:text-base font-serif font-bold text-navy">주간 문화 랭킹</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btnHeaderShare" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-navy border border-line bg-white hover:border-gold hover:bg-goldTint/40 transition-colors">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">이번 주 요약 복사</span>
+          <span class="sm:hidden">요약</span>
+        </button>
+
+        <button id="btnOpenBookmarks" type="button" class="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white hover:bg-navySoft transition-colors shadow-sm">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-gold"></i>
+          <span>관심찜</span>
+          <span id="bookmarkCountBadge" class="ml-0.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-navy text-[11px] font-bold rank-num">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Loading / Error Banner (visible only while loading or if fetch fails) -->
+    <section id="dataNotice" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-8"></section>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-7 sm:pt-12 sm:pb-10">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          <span id="heroIssueLabel">데이터 불러오는 중...</span>
+        </span>
+        <span id="heroDateBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-line text-xs text-muted font-medium">
+          KST 기준
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-navy leading-snug sm:leading-snug lg:leading-snug tracking-tight" style="line-height: 1.36;">
+            영화·OTT·책·음악,<br class="hidden sm:block" />
+            이번 주 <span class="text-goldDeep">주간 베스트 10</span>
+          </h1>
+          <p class="mt-3.5 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+            <strong class="text-navy font-semibold">한 줄 트렌드 총평</strong> —
+            <span id="heroTrendVerdict">이번 주 공식 차트 데이터를 불러오고 있습니다.</span>
+          </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="lg:col-span-4">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white border border-line rounded-2xl p-3.5 sm:p-4 shadow-sm">
+            <div class="text-center border-r border-line/80 pr-2">
+              <p class="text-[11px] text-muted font-medium">신규 진입</p>
+              <p id="statNewCount" class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-navy rank-num">0</p>
+              <p class="text-[10px] text-goldDeep font-semibold mt-0.5">NEW</p>
+            </div>
+            <div class="text-center border-r border-line/80 pr-2">
+              <p class="text-[11px] text-muted font-medium">순위 상승</p>
+              <p id="statUpCount" class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-navy rank-num">0</p>
+              <p class="text-[10px] text-emerald-700 font-semibold mt-0.5">▲ RISING</p>
+            </div>
+            <div class="text-center">
+              <p class="text-[11px] text-muted font-medium">내 관심찜</p>
+              <p id="statSavedCount" class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-goldDeep rank-num">0</p>
+              <p class="text-[10px] text-muted font-medium mt-0.5">SAVED</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-px w-full gold-rule mt-7 sm:mt-9"></div>
+    </section>
+
+    <!-- Cross-media Pairing Spotlight -->
+    <section id="pairingSection" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-11">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 sm:mb-5">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.2em] text-goldDeep uppercase">Cross-Media Pairing</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy mt-0.5">이번 주 크로스미디어 페어링</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-muted">각 조합의 작품을 클릭하면 상세 인사이트가 열립니다.</p>
+      </div>
+
+      <div id="pairingGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Navigation Tabs & Filters -->
+    <section id="rankingTop" class="sticky top-14 sm:top-16 z-20 bg-ivory/95 backdrop-blur-md border-y border-line/80 py-3">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5 md:pb-0" role="tablist" aria-label="카테고리 선택">
+          <button data-cat="all" type="button" role="tab" class="cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">전체 하이라이트</button>
+          <button data-cat="movie" type="button" role="tab" class="cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">영화</button>
+          <button data-cat="ott" type="button" role="tab" class="cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">OTT</button>
+          <button data-cat="book" type="button" role="tab" class="cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">책</button>
+          <button data-cat="music" type="button" role="tab" class="cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">음악</button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar">
+          <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="상태 필터">
+            <button data-filter="all" type="button" class="filter-pill px-2.5 py-1.5 rounded-full text-xs font-medium border transition-colors">전체</button>
+            <button data-filter="new" type="button" class="filter-pill px-2.5 py-1.5 rounded-full text-xs font-medium border transition-colors">NEW 진입</button>
+            <button data-filter="up" type="button" class="filter-pill px-2.5 py-1.5 rounded-full text-xs font-medium border transition-colors">순위 상승</button>
+            <button data-filter="steady" type="button" class="filter-pill px-2.5 py-1.5 rounded-full text-xs font-medium border transition-colors">스테디셀러</button>
+          </div>
+          <div class="relative shrink-0 hidden sm:block">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="search" placeholder="제목·아티스트·키워드" class="w-40 lg:w-48 pl-8 pr-3 py-1.5 rounded-full bg-white border border-line text-xs text-ink placeholder:text-muted/80 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Search Input -->
+    <div class="sm:hidden max-w-6xl mx-auto px-4 pt-3">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="searchInputMobile" type="search" placeholder="제목, 감독, 작가, 아티스트, 키워드 검색" class="w-full pl-9 pr-3 py-2 rounded-full bg-white border border-line text-sm text-ink placeholder:text-muted/80 focus:outline-none focus:border-gold" />
+      </div>
+    </div>
+
+    <!-- Active Category Banner + 10s Summary Copy -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-3">
+      <div class="bg-navy text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="activeCatLabel" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold/20 text-gold text-[11px] font-semibold tracking-wide">전체 하이라이트</span>
+            <span id="activeCatDate" class="text-[11px] text-white/70">기준일 확인 중</span>
+          </div>
+          <h3 id="activeCatTitle" class="font-serif text-lg sm:text-xl font-bold mt-1.5">이번 주 4개 부문 핵심 랭킹 한눈에 보기</h3>
+          <p id="activeCatSourceNote" class="text-xs text-white/75 mt-1 leading-relaxed"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnPreviewCopy" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition-colors border border-white/15">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>미리보기</span>
+          </button>
+          <button id="btnCopySummary" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold text-navy hover:bg-[#d6b16a] transition-colors shadow-sm">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="copyBtnLabel">10초 요약 복사</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Copy Preview Box -->
+      <div id="copyPreviewWrap" class="hidden mt-3 bg-white border border-line rounded-2xl p-4 animate-enter">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <p class="text-xs font-semibold text-navy flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-goldDeep"></i>
+            네이버 블로그 · 스레드 · 인스타그램 캡션용 요약 텍스트
+          </p>
+          <button id="btnClosePreview" type="button" class="text-xs text-muted hover:text-navy">닫기</button>
+        </div>
+        <pre id="copyPreviewText" class="text-xs text-ink/90 whitespace-pre-wrap leading-relaxed bg-ivory/70 border border-line/70 rounded-xl p-3 max-h-64 overflow-y-auto font-sans"></pre>
+      </div>
+    </section>
+
+    <!-- Main Ranking Content -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-14">
+      <div id="rankingContainer">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white border border-line rounded-2xl p-5 h-44 animate-pulse"></div>
+          <div class="bg-white border border-line rounded-2xl p-5 h-44 animate-pulse"></div>
+          <div class="bg-white border border-line rounded-2xl p-5 h-44 animate-pulse"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer & Newsletter -->
+  <footer class="bg-navy text-white/85 border-t border-navySoft mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-gold text-navy flex items-center justify-center font-serif font-bold text-xs">10</span>
+            <span class="font-serif text-lg font-bold text-white">주간 베스트 10</span>
+          </div>
+          <p class="text-xs sm:text-sm text-white/70 leading-relaxed max-w-lg">
+            영화·OTT·책·음악의 공신력 있는 공식 차트를 한자리에 모아 ‘왜 떴는지’와 ‘함께 즐기면 좋은 조합’을 제안하는 주간 크로스미디어 큐레이션 서비스입니다.
+          </p>
+          <div id="officialLinksWrap" class="flex flex-wrap gap-2 pt-1 text-[11px]"></div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-white/5 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <p class="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">Weekly Letter</p>
+            <h4 class="font-serif text-base sm:text-lg font-bold text-white mt-1">매주 월요일 아침, 10초 트렌드 요약 받아보기</h4>
+            <p class="text-xs text-white/65 mt-1">UI 데모 전용 입력창입니다. 실제 이메일 발송이나 외부 저장은 이루어지지 않습니다.</p>
+            <form id="newsletterForm" class="mt-3.5 flex flex-col sm:flex-row gap-2">
+              <input id="newsletterEmail" type="email" required placeholder="example@email.com" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-gold" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold text-navy text-sm font-bold hover:bg-[#d6b16a] transition-colors shrink-0">
+                구독 신청
+              </button>
+            </form>
+            <p id="newsletterFeedback" class="hidden text-xs text-gold mt-2.5 flex items-center gap-1.5"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-[11px] sm:text-xs text-white/55 space-y-1.5 leading-relaxed">
+        <p><strong class="text-white/80">데이터 출처 및 기준일</strong> — <span id="footerSources">data/weekly.json에서 로드됩니다.</span></p>
+        <p><strong class="text-white/80">면책 고지</strong> — <span id="footerDisclaimer">공개된 공식 차트 자료 기반의 큐레이션 서비스이며, 집계 시점 및 플랫폼 기준에 따라 실제 순위는 변동될 수 있습니다.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="absolute inset-0 bg-navy/60 backdrop-blur-sm"></div>
+    <div class="modal-panel relative z-10 w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl border border-line shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-navy text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalCatBadge" class="px-2 py-0.5 rounded-full bg-gold/20 text-gold text-[11px] font-semibold"></span>
+            <span id="modalRankBadge" class="text-xs text-white/80 font-medium rank-num"></span>
+            <span id="modalChangeBadge" class="text-[11px] font-bold"></span>
+          </div>
+          <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold mt-1.5 leading-snug"></h3>
+          <p id="modalCreator" class="text-xs sm:text-sm text-white/75 mt-0.5"></p>
+        </div>
+        <button id="btnCloseModal" type="button" aria-label="닫기" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="modalMetricRow" class="flex flex-wrap gap-2"></div>
+
+        <div class="bg-goldTint/60 border border-gold/30 rounded-2xl p-3.5">
+          <p class="text-[11px] font-bold text-goldDeep uppercase tracking-wider mb-1">왜 떴을까? (급상승 포인트)</p>
+          <p id="modalWhy" class="text-sm text-navy leading-relaxed font-medium"></p>
+        </div>
+
+        <div class="bg-ivory/70 border border-line rounded-2xl p-3.5">
+          <p class="text-[11px] font-bold text-muted uppercase tracking-wider mb-1">10초 에디터 코멘트</p>
+          <p id="modalComment" class="text-sm text-ink leading-relaxed"></p>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold text-muted uppercase tracking-wider mb-1.5">더 깊은 인사이트</p>
+          <p id="modalDeep" class="text-sm text-ink/90 leading-relaxed"></p>
+        </div>
+
+        <div class="pt-2 border-t border-line space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="modalBookmarkBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors"></button>
+            <button id="modalCopyBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ivoryDark text-navy hover:bg-line transition-colors">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              한 줄 추천 복사
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <a id="modalSearchLink" href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navySoft transition-colors">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-gold"></i>
+              <span id="modalSearchLabel">공식 정보 검색하기</span>
+            </a>
+            <button id="modalAffiliateBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border border-dashed border-gold text-goldDeep bg-goldTint/40 hover:bg-goldTint transition-colors">
+              <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+              <span id="modalAffiliateLabel">제휴 슬롯 준비중</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-muted text-center">제휴 슬롯은 향후 수익화 연동을 위한 안내용 플레이스홀더입니다(외부 트래킹 없음).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookmarks Drawer -->
+  <div id="bookmarkDrawer" class="hidden fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="관심찜 서랍">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-navy/50 backdrop-blur-sm"></div>
+    <aside class="drawer-panel relative z-10 w-full max-w-md bg-ivory h-full shadow-2xl border-l border-line flex flex-col">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-gold font-semibold tracking-widest uppercase">My Curation List</p>
+          <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+            나중에 보기 관심찜
+            <span id="drawerCount" class="text-xs px-2 py-0.5 rounded-full bg-gold text-navy font-bold rank-num">0</span>
+          </h3>
+        </div>
+        <button id="btnCloseDrawer" type="button" aria-label="서랍 닫기" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+      <div class="p-4 bg-white border-t border-line space-y-2">
+        <button id="btnCopyBookmarks" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navySoft transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <i data-lucide="copy" class="w-4 h-4 text-gold"></i>
+          관심찜 리스트 텍스트 복사
+        </button>
+        <button id="btnClearBookmarks" type="button" class="w-full py-2 text-xs text-muted hover:text-rose-700 font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          저장 목록 전체 비우기
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
+
+  <script>
+    const STORAGE_KEY = 'weekly_best10_bookmarks_v1';
+
+    let SITE_META = {};
+    let CATEGORY_META = {};
+    let RANKINGS = [];
+    let PAIRINGS = [];
+
+    const state = {
+      activeCat: 'all',
+      activeFilter: 'all',
+      searchQuery: '',
+      bookmarks: [],
+      selectedItemId: null,
+      loaded: false
+    };
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter((id) => RANKINGS.some((r) => r.id === id)) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bookmarks));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function getItemById(id) {
+      return RANKINGS.find((item) => item.id === id) || null;
+    }
+
+    function getCatBadgeLabel(cat) {
+      if (cat === 'movie') return '영화';
+      if (cat === 'ott') return 'OTT';
+      if (cat === 'book') return '책';
+      if (cat === 'music') return '음악';
+      return '전체';
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderChangeBadge(item) {
+      if (item.changeType === 'new') {
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-goldTint text-goldDeep text-[10px] font-bold tracking-wide border border-gold/40">NEW</span>`;
+      }
+      if (item.changeType === 'up') {
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">${escapeHtml(item.changeText)}</span>`;
+      }
+      if (item.changeType === 'down') {
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200">${escapeHtml(item.changeText)}</span>`;
+      }
+      return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-ivoryDark text-muted text-[10px] font-semibold">—</span>`;
+    }
+
+    function renderHeaderAndFooterMeta() {
+      if (SITE_META.issueLabel) {
+        document.title = `주간 베스트 10 — ${SITE_META.issueLabel} (영화·OTT·책·음악)`;
+        document.getElementById('heroIssueLabel').textContent = SITE_META.issueLabel;
+      }
+      if (SITE_META.dateBadge) {
+        document.getElementById('heroDateBadge').textContent = SITE_META.dateBadge;
+      }
+      if (SITE_META.trendVerdict) {
+        document.getElementById('heroTrendVerdict').textContent = SITE_META.trendVerdict;
+      }
+      if (SITE_META.sourcesSummary) {
+        document.getElementById('footerSources').textContent = SITE_META.sourcesSummary;
+      }
+      if (SITE_META.disclaimer) {
+        document.getElementById('footerDisclaimer').textContent = SITE_META.disclaimer;
+      }
+      const linksWrap = document.getElementById('officialLinksWrap');
+      if (Array.isArray(SITE_META.officialLinks)) {
+        linksWrap.innerHTML = SITE_META.officialLinks.map((lnk) => `
+          <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/90 transition-colors inline-flex items-center gap-1">
+            ${escapeHtml(lnk.label)} <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        `).join('');
+      }
+    }
+
+    function renderStats() {
+      const newCount = RANKINGS.filter((r) => r.changeType === 'new').length;
+      const upCount = RANKINGS.filter((r) => r.changeType === 'up').length;
+      document.getElementById('statNewCount').textContent = newCount;
+      document.getElementById('statUpCount').textContent = upCount;
+      document.getElementById('statSavedCount').textContent = state.bookmarks.length;
+      document.getElementById('bookmarkCountBadge').textContent = state.bookmarks.length;
+      document.getElementById('drawerCount').textContent = state.bookmarks.length;
+    }
+
+    function renderPairings() {
+      const grid = document.getElementById('pairingGrid');
+      if (!PAIRINGS.length) {
+        grid.innerHTML = `<div class="col-span-full text-center text-sm text-muted py-6">이번 주 페어링 정보가 아직 등록되지 않았습니다.</div>`;
+        return;
+      }
+      grid.innerHTML = PAIRINGS.map((pair) => {
+        const itemsHtml = (pair.itemIds || []).map((id) => {
+          const item = getItemById(id);
+          if (!item) return '';
+          return `
+            <button type="button" data-open-id="${escapeHtml(item.id)}" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-ivory/75 hover:bg-goldTint/70 border border-line/80 hover:border-gold/60 transition-colors group">
+              <div class="min-w-0 flex items-center gap-2">
+                <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-navy text-gold">${getCatBadgeLabel(item.cat)}</span>
+                <span class="text-xs sm:text-[13px] font-semibold text-navy truncate group-hover:text-goldDeep transition-colors">${escapeHtml(item.title)}</span>
+              </div>
+              <span class="shrink-0 text-[11px] font-medium text-muted rank-num">${item.rank}위</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="editorial-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+            <div>
+              <span class="text-[10px] font-bold tracking-[0.18em] text-goldDeep uppercase">${escapeHtml(pair.tag)}</span>
+              <h3 class="font-serif text-base sm:text-lg font-bold text-navy mt-1 leading-snug">${escapeHtml(pair.theme)}</h3>
+              <p class="text-xs text-muted leading-relaxed mt-2">${escapeHtml(pair.reason)}</p>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-line/70">
+              ${itemsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTabsAndFilters() {
+      const catNames = { all: '전체 하이라이트', movie: '영화', ott: 'OTT', book: '책', music: '음악' };
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        const cat = btn.dataset.cat;
+        const active = cat === state.activeCat;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.textContent = catNames[cat];
+        btn.className = `cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+          active
+            ? 'bg-navy text-white shadow-sm'
+            : 'bg-white text-navy/80 border border-line hover:border-gold hover:text-navy'
+        }`;
+      });
+
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const filter = btn.dataset.filter;
+        const active = filter === state.activeFilter;
+        btn.className = `filter-pill px-2.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+          active
+            ? 'bg-goldTint text-navy border-gold font-semibold'
+            : 'bg-white text-muted border-line hover:border-gold/70 hover:text-navy'
+        }`;
+      });
+
+      const meta = CATEGORY_META[state.activeCat];
+      if (!meta) return;
+      document.getElementById('activeCatLabel').textContent = meta.label;
+      document.getElementById('activeCatDate').textContent = meta.date;
+      document.getElementById('activeCatTitle').textContent = meta.title;
+      document.getElementById('activeCatSourceNote').textContent = meta.sourceNote;
+      document.getElementById('copyBtnLabel').textContent = state.activeCat === 'all' ? '전체 요약 복사' : `${catNames[state.activeCat]} 요약 복사`;
+    }
+
+    function matchesFilter(item) {
+      if (state.activeFilter === 'new' && item.changeType !== 'new') return false;
+      if (state.activeFilter === 'up' && item.changeType !== 'up') return false;
+      if (state.activeFilter === 'steady' && item.changeType !== 'steady') return false;
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        const hay = `${item.title} ${item.creator} ${item.genre} ${item.why} ${item.comment} ${(item.metrics || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderCard(item, showCatBadge = false) {
+      const saved = state.bookmarks.includes(item.id);
+      const isTop3 = item.rank <= 3;
+      const metricsHtml = (item.metrics || []).slice(0, 2).map((m) =>
+        `<span class="px-2 py-0.5 rounded-md bg-ivory text-navy/85 text-[11px] font-medium border border-line/80">${escapeHtml(m)}</span>`
+      ).join('');
+
+      return `
+        <article class="editorial-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3 cursor-pointer animate-enter" data-open-id="${escapeHtml(item.id)}">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="shrink-0 w-10 sm:w-12 text-center pt-0.5">
+                <p class="font-serif rank-num leading-none ${isTop3 ? 'text-2xl sm:text-3xl font-bold text-navy' : 'text-xl sm:text-2xl font-semibold text-navy/75'}">${String(item.rank).padStart(2, '0')}</p>
+                <div class="mt-1.5 flex justify-center">${renderChangeBadge(item)}</div>
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  ${showCatBadge ? `<span class="px-1.5 py-0.5 rounded bg-navy text-gold text-[10px] font-bold">${getCatBadgeLabel(item.cat)}</span>` : ''}
+                  <span class="text-[11px] text-goldDeep font-semibold">${escapeHtml(item.genre)}</span>
+                </div>
+                <h4 class="font-serif text-base sm:text-lg font-bold text-navy leading-snug break-keep">${escapeHtml(item.title)}</h4>
+                <p class="text-xs text-muted mt-0.5 line-clamp-2">${escapeHtml(item.creator)}</p>
+              </div>
+            </div>
+
+            <button type="button" data-bookmark-id="${escapeHtml(item.id)}" aria-label="${saved ? '관심찜 해제' : '관심찜 저장'}" class="shrink-0 w-9 h-9 rounded-full flex items-center justify-center border transition-all ${
+              saved
+                ? 'bg-gold text-navy border-gold shadow-sm'
+                : 'bg-ivory/60 text-muted border-line hover:border-gold hover:text-navy'
+            }">
+              <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-current' : ''}"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pl-[52px] sm:pl-[60px]">
+            ${metricsHtml}
+          </div>
+
+          <div class="pl-[52px] sm:pl-[60px] space-y-1.5">
+            <div class="bg-goldTint/45 border-l-2 border-gold rounded-r-lg px-3 py-2">
+              <p class="text-[10px] font-bold text-goldDeep uppercase tracking-wider">왜 떴을까?</p>
+              <p class="text-xs sm:text-[13px] text-navy leading-relaxed mt-0.5">${escapeHtml(item.why)}</p>
+            </div>
+            <p class="text-xs text-muted leading-relaxed pt-0.5">
+              <span class="font-semibold text-navy/80">10초 코멘트 ·</span> ${escapeHtml(item.comment)}
+            </p>
+          </div>
+
+          <div class="pl-[52px] sm:pl-[60px] pt-1 flex items-center justify-between text-[11px] text-muted border-t border-line/60 mt-auto">
+            <span class="inline-flex items-center gap-1 font-medium text-navy/70">자세히 보기 · 공식 링크</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-goldDeep"></i>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRankings() {
+      const container = document.getElementById('rankingContainer');
+      if (!state.loaded) return;
+
+      if (state.activeCat === 'all' && !state.searchQuery && state.activeFilter === 'all') {
+        const categories = ['movie', 'ott', 'book', 'music'];
+        container.innerHTML = `<div class="space-y-10">` + categories.map((cat) => {
+          const meta = CATEGORY_META[cat];
+          if (!meta) return '';
+          const top3 = RANKINGS.filter((r) => r.cat === cat).slice(0, 3);
+          return `
+            <div>
+              <div class="flex items-end justify-between gap-2 pb-3 mb-4 border-b border-line">
+                <div>
+                  <span class="text-[10px] font-bold tracking-[0.2em] text-goldDeep uppercase">${escapeHtml(meta.label)}</span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mt-0.5">${escapeHtml(meta.title.replace(' TOP 10', ''))} <span class="text-goldDeep">TOP 3</span></h3>
+                </div>
+                <button type="button" data-jump-cat="${cat}" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-line hover:border-gold text-xs font-semibold text-navy transition-colors">
+                  1~10위 전체보기 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                ${top3.map((item) => renderCard(item, false)).join('')}
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      } else {
+        const pool = state.activeCat === 'all'
+          ? RANKINGS
+          : RANKINGS.filter((r) => r.cat === state.activeCat);
+        const filtered = pool.filter(matchesFilter);
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white border border-line rounded-3xl p-10 text-center">
+              <div class="w-12 h-12 rounded-full bg-ivoryDark text-muted flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="search-x" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-serif text-lg font-bold text-navy">조건에 맞는 작품이 없습니다</h4>
+              <p class="text-sm text-muted mt-1">필터나 검색어를 초기화하고 전체 랭킹을 다시 살펴보세요.</p>
+              <button type="button" id="btnResetFilters" class="mt-4 px-4 py-2 rounded-full bg-navy text-white text-xs font-semibold hover:bg-navySoft transition-colors">
+                필터 초기화
+              </button>
+            </div>
+          `;
+        } else {
+          const showCat = state.activeCat === 'all';
+          container.innerHTML = `
+            <div class="flex items-center justify-between mb-3 px-1">
+              <p class="text-xs text-muted">총 <strong class="text-navy font-bold rank-num">${filtered.length}</strong>개 작품 표시 중</p>
+              ${(state.activeFilter !== 'all' || state.searchQuery) ? `<button type="button" id="btnResetFilters" class="text-xs text-goldDeep font-semibold hover:underline">필터 초기화</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filtered.map((item) => renderCard(item, showCat)).join('')}
+            </div>
+          `;
+        }
+      }
+
+      const resetBtn = document.getElementById('btnResetFilters');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.activeFilter = 'all';
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('searchInputMobile').value = '';
+          renderAll();
+        });
+      }
+    }
+
+    function buildSummaryText(cat = state.activeCat) {
+      if (!state.loaded) return '';
+      const issue = SITE_META.issueLabel || '주간 차트';
+      const header = `📌 [주간 베스트 10] ${issue}\n`;
+      if (cat === 'all') {
+        const lines = [header, `한 줄 총평: ${SITE_META.trendVerdict || ''}\n`];
+        ['movie', 'ott', 'book', 'music'].forEach((c) => {
+          const label = (CATEGORY_META[c] && CATEGORY_META[c].label) || getCatBadgeLabel(c);
+          const top3 = RANKINGS.filter((r) => r.cat === c).slice(0, 3);
+          lines.push(`■ ${label}`);
+          top3.forEach((r) => {
+            lines.push(`${r.rank}위. ${r.title} (${r.changeText}) — ${r.comment}`);
+          });
+          lines.push('');
+        });
+        lines.push(`#주간베스트10 #영화순위 #OTT순위 #베스트셀러 #음악차트`);
+        return lines.join('\n').trim();
+      } else {
+        const meta = CATEGORY_META[cat];
+        const list = RANKINGS.filter((r) => r.cat === cat);
+        const lines = [header, `■ ${meta.label} · ${meta.title} (${meta.date})`, ''];
+        list.forEach((r) => {
+          lines.push(`${r.rank}위. ${r.title} [${r.changeText}] — ${r.why}`);
+        });
+        lines.push('');
+        lines.push(`출처: ${meta.sourceNote.split('.')[0]}.`);
+        lines.push(`#주간베스트10 #${getCatBadgeLabel(cat)}랭킹`);
+        return lines.join('\n').trim();
+      }
+    }
+
+    function buildBookmarkText() {
+      if (state.bookmarks.length === 0) return '';
+      const issue = SITE_META.issueLabel || '';
+      const lines = [`🔖 [주간 베스트 10] 내가 찜한 PICK (${issue})`, ''];
+      state.bookmarks.forEach((id, idx) => {
+        const item = getItemById(id);
+        if (!item) return;
+        lines.push(`${idx + 1}. [${getCatBadgeLabel(item.cat)} ${item.rank}위] ${item.title} — ${item.creator}`);
+      });
+      return lines.join('\n');
+    }
+
+    function copyTextToClipboard(text, message) {
+      if (!text) return;
+      const done = () => showToast(message);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb();
+      } catch (e) {
+        showToast('복사하지 못했습니다. 미리보기에서 직접 선택해 주세요.');
+      }
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto bg-navy text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-gold/40 flex items-center gap-2 max-w-full';
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span class="truncate">${escapeHtml(msg)}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function toggleBookmark(id) {
+      const item = getItemById(id);
+      if (!item) return;
+      const idx = state.bookmarks.indexOf(id);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast(`‘${item.title}’ 관심찜에서 제거했어요.`);
+      } else {
+        state.bookmarks.push(id);
+        showToast(`‘${item.title}’ 나중에 보기에 저장했어요.`);
+      }
+      saveBookmarks();
+      renderStats();
+      renderRankings();
+      renderDrawer();
+      if (state.selectedItemId === id) {
+        updateModalBookmarkBtn(item);
+      }
+      refreshIcons();
+    }
+
+    function updateModalBookmarkBtn(item) {
+      const saved = state.bookmarks.includes(item.id);
+      const btn = document.getElementById('modalBookmarkBtn');
+      btn.className = `inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+        saved
+          ? 'bg-gold text-navy border-gold'
+          : 'bg-white text-navy border-line hover:border-gold'
+      }`;
+      btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-current' : ''}"></i><span>${saved ? '관심찜 저장됨' : '관심찜 저장'}</span>`;
+    }
+
+    function openDetailModal(id) {
+      const item = getItemById(id);
+      if (!item) return;
+      state.selectedItemId = id;
+      const meta = CATEGORY_META[item.cat] || {};
+
+      document.getElementById('modalCatBadge').textContent = meta.label || getCatBadgeLabel(item.cat);
+      document.getElementById('modalRankBadge').textContent = `${item.rank}위`;
+      document.getElementById('modalChangeBadge').innerHTML = renderChangeBadge(item);
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalCreator').textContent = `${item.creator} · ${item.genre}`;
+      document.getElementById('modalMetricRow').innerHTML = (item.metrics || []).map((m) =>
+        `<span class="px-2.5 py-1 rounded-lg bg-ivory text-navy text-xs font-semibold border border-line">${escapeHtml(m)}</span>`
+      ).join('');
+      document.getElementById('modalWhy').textContent = item.why;
+      document.getElementById('modalComment').textContent = item.comment;
+      document.getElementById('modalDeep').textContent = item.deep;
+
+      const searchUrl = item.url && /^https?:\/\//.test(item.url)
+        ? item.url
+        : `https://www.google.com/search?q=${encodeURIComponent(item.query || item.title)}`;
+      document.getElementById('modalSearchLink').href = searchUrl;
+      document.getElementById('modalSearchLabel').textContent = item.url
+        ? `공식 페이지 열기`
+        : `‘${getCatBadgeLabel(item.cat)}’ 정보 검색하기`;
+      document.getElementById('modalAffiliateLabel').textContent = meta.affiliateText || '제휴 슬롯 준비중';
+
+      updateModalBookmarkBtn(item);
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+    }
+
+    function closeDetailModal() {
+      state.selectedItemId = null;
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderDrawer() {
+      const body = document.getElementById('drawerBody');
+      const copyBtn = document.getElementById('btnCopyBookmarks');
+      const clearBtn = document.getElementById('btnClearBookmarks');
+
+      if (state.bookmarks.length === 0) {
+        copyBtn.disabled = true;
+        clearBtn.disabled = true;
+        body.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center px-6 py-12">
+            <div class="w-14 h-14 rounded-full bg-white border border-line flex items-center justify-center text-goldDeep mb-3">
+              <i data-lucide="bookmark" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-serif text-base font-bold text-navy">아직 저장한 작품이 없어요</h4>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">랭킹 카드 우측 상단의 북마크 아이콘을 눌러<br />나중에 볼 영화·책·음악을 모아보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      copyBtn.disabled = false;
+      clearBtn.disabled = false;
+      body.innerHTML = state.bookmarks.map((id) => {
+        const item = getItemById(id);
+        if (!item) return '';
+        return `
+          <div class="bg-white border border-line rounded-2xl p-3.5 flex items-start justify-between gap-2.5 hover:border-gold transition-colors">
+            <button type="button" data-open-id="${escapeHtml(item.id)}" class="min-w-0 flex-1 text-left">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="px-1.5 py-0.5 rounded bg-navy text-gold text-[10px] font-bold">${getCatBadgeLabel(item.cat)}</span>
+                <span class="text-[11px] text-muted font-medium rank-num">${item.rank}위 · ${escapeHtml(item.changeText)}</span>
+              </div>
+              <p class="font-serif text-sm font-bold text-navy truncate">${escapeHtml(item.title)}</p>
+              <p class="text-xs text-muted truncate mt-0.5">${escapeHtml(item.creator)}</p>
+            </button>
+            <button type="button" data-remove-bookmark="${escapeHtml(item.id)}" aria-label="삭제" class="shrink-0 p-1.5 rounded-full text-muted hover:bg-rose-50 hover:text-rose-700 transition-colors">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDrawer() {
+      renderDrawer();
+      document.getElementById('bookmarkDrawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+    }
+
+    function closeDrawer() {
+      document.getElementById('bookmarkDrawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function refreshCopyPreview() {
+      const wrap = document.getElementById('copyPreviewWrap');
+      if (!wrap.classList.contains('hidden')) {
+        document.getElementById('copyPreviewText').textContent = buildSummaryText(state.activeCat);
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTabsAndFilters();
+      renderRankings();
+      refreshCopyPreview();
+      refreshIcons();
+    }
+
+    function showDataLoadError(err) {
+      const isFileProto = window.location.protocol === 'file:';
+      const notice = document.getElementById('dataNotice');
+      notice.classList.remove('hidden');
+      notice.innerHTML = `
+        <div class="bg-white border border-rose-200 rounded-2xl p-5 shadow-sm">
+          <p class="text-xs font-bold text-rose-700 uppercase tracking-wider">데이터를 불러오지 못했습니다</p>
+          <h3 class="font-serif text-lg font-bold text-navy mt-1">
+            ${isFileProto ? '로컬 파일(file://)로 직접 열렸습니다' : 'data/weekly.json 경로를 확인해 주세요'}
+          </h3>
+          <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">
+            ${isFileProto
+              ? '보안 정책상 브라우저가 로컬 파일에서 fetch()를 차단합니다. 폴더 안에서 아래 명령어로 간단한 로컬 서버를 실행한 뒤 <strong>http://localhost:8000</strong>으로 접속하거나 GitHub Pages에 업로드해 주세요.'
+              : 'GitHub Pages 배포 중이라면 data/weekly.json 파일이 같은 저장소 루트 아래에 있는지 확인해 주세요.'}
+          </p>
+          ${isFileProto ? `<pre class="mt-3 px-3.5 py-2.5 rounded-xl bg-navy text-gold text-xs font-mono overflow-x-auto">python3 -m http.server 8000</pre>` : ''}
+          <p class="mt-2 text-[11px] text-muted">오류 상세: ${escapeHtml(err && err.message ? err.message : String(err))}</p>
+        </div>
+      `;
+      document.getElementById('heroIssueLabel').textContent = '로드 대기 중';
+      document.getElementById('heroTrendVerdict').textContent = 'data/weekly.json을 불러온 뒤 표시됩니다.';
+      document.getElementById('rankingContainer').innerHTML = '';
+    }
+
+    async function loadWeeklyData() {
+      try {
+        const res = await fetch('./data/weekly.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.rankings) || !data.categoryMeta) {
+          throw new Error('JSON 형식이 올바르지 않습니다.');
+        }
+        SITE_META = data.meta || {};
+        CATEGORY_META = data.categoryMeta;
+        RANKINGS = data.rankings;
+        PAIRINGS = Array.isArray(data.pairings) ? data.pairings : [];
+        state.bookmarks = loadBookmarks();
+        state.loaded = true;
+        renderHeaderAndFooterMeta();
+        renderPairings();
+        renderAll();
+      } catch (err) {
+        showDataLoadError(err);
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById('btnLogoHome').addEventListener('click', () => {
+        state.activeCat = 'all';
+        state.activeFilter = 'all';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchInputMobile').value = '';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCat = btn.dataset.cat;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+
+      const handleSearch = (val) => {
+        state.searchQuery = val.trim();
+        renderAll();
+      };
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        document.getElementById('searchInputMobile').value = e.target.value;
+        handleSearch(e.target.value);
+      });
+      document.getElementById('searchInputMobile').addEventListener('input', (e) => {
+        document.getElementById('searchInput').value = e.target.value;
+        handleSearch(e.target.value);
+      });
+
+      document.addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('[data-bookmark-id]');
+        if (bmBtn) {
+          e.stopPropagation();
+          toggleBookmark(bmBtn.dataset.bookmarkId);
+          return;
+        }
+        const removeBm = e.target.closest('[data-remove-bookmark]');
+        if (removeBm) {
+          e.stopPropagation();
+          toggleBookmark(removeBm.dataset.removeBookmark);
+          return;
+        }
+        const jumpBtn = e.target.closest('[data-jump-cat]');
+        if (jumpBtn) {
+          state.activeCat = jumpBtn.dataset.jumpCat;
+          state.activeFilter = 'all';
+          renderAll();
+          document.getElementById('rankingTop').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const openBtn = e.target.closest('[data-open-id]');
+        if (openBtn) {
+          if (!document.getElementById('bookmarkDrawer').classList.contains('hidden')) {
+            closeDrawer();
+          }
+          openDetailModal(openBtn.dataset.openId);
+        }
+      });
+
+      document.getElementById('btnCopySummary').addEventListener('click', () => {
+        const txt = buildSummaryText(state.activeCat);
+        copyTextToClipboard(txt, 'SNS·블로그용 10초 요약이 복사되었어요!');
+      });
+      document.getElementById('btnHeaderShare').addEventListener('click', () => {
+        const txt = buildSummaryText(state.activeCat);
+        copyTextToClipboard(txt, '현재 탭 요약 텍스트를 클립보드에 복사했어요!');
+      });
+      document.getElementById('btnPreviewCopy').addEventListener('click', () => {
+        const wrap = document.getElementById('copyPreviewWrap');
+        const isHidden = wrap.classList.contains('hidden');
+        wrap.classList.toggle('hidden');
+        if (isHidden) {
+          document.getElementById('copyPreviewText').textContent = buildSummaryText(state.activeCat);
+        }
+      });
+      document.getElementById('btnClosePreview').addEventListener('click', () => {
+        document.getElementById('copyPreviewWrap').classList.add('hidden');
+      });
+
+      document.getElementById('btnCloseModal').addEventListener('click', closeDetailModal);
+      document.getElementById('modalBackdrop').addEventListener('click', closeDetailModal);
+      document.getElementById('modalBookmarkBtn').addEventListener('click', () => {
+        if (state.selectedItemId) toggleBookmark(state.selectedItemId);
+      });
+      document.getElementById('modalCopyBtn').addEventListener('click', () => {
+        const item = getItemById(state.selectedItemId);
+        if (!item) return;
+        const txt = `[${getCatBadgeLabel(item.cat)} ${item.rank}위] ${item.title} (${item.creator})\n— ${item.comment}`;
+        copyTextToClipboard(txt, '한 줄 추천 코멘트가 복사되었어요!');
+      });
+      document.getElementById('modalAffiliateBtn').addEventListener('click', () => {
+        showToast('제휴 링크 연동 전 데모 슬롯입니다. 왼쪽 공식 정보 검색을 이용해 주세요.');
+      });
+
+      document.getElementById('btnOpenBookmarks').addEventListener('click', openDrawer);
+      document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.getElementById('btnCopyBookmarks').addEventListener('click', () => {
+        const txt = buildBookmarkText();
+        copyTextToClipboard(txt, '관심찜 리스트가 클립보드에 복사되었어요!');
+      });
+      document.getElementById('btnClearBookmarks').addEventListener('click', () => {
+        state.bookmarks = [];
+        saveBookmarks();
+        renderStats();
+        renderRankings();
+        renderDrawer();
+        refreshIcons();
+        showToast('관심찜 목록을 모두 비웠어요.');
+      });
+
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newsletterEmail');
+        const email = input.value.trim();
+        const fb = document.getElementById('newsletterFeedback');
+        if (!email || !email.includes('@')) {
+          fb.textContent = '올바른 이메일 주소를 입력해 주세요.';
+          fb.classList.remove('hidden');
+          return;
+        }
+        fb.textContent = `데모 확인 완료: ${email} 주소로 구독 신청 UI가 동작했습니다(실제 발송 없음).`;
+        fb.classList.remove('hidden');
+        input.value = '';
+        showToast('뉴스레터 구독 신청(데모)이 완료되었어요!');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('detailModal').classList.contains('hidden')) closeDetailModal();
+          if (!document.getElementById('bookmarkDrawer').classList.contains('hidden')) closeDrawer();
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      loadWeeklyData();
+    });
+  </script>
+</body>
+</html>
