@@ -3,11 +3,11 @@
     "siteTitle": "주간 베스트 10",
     "siteSubtitle": "영화·OTT·책·음악",
     "issueLabel": "2026년 12월 3주차",
-    "updatedAt": "2026-12-21T06:03:42+09:00",
+    "updatedAt": "2026-12-21T12:48:36+09:00",
     "dateBadge": "2026.12.21 KST 기준 · 4개 부문 40선",
     "trendVerdict": "‘듄스데이’ 극장 격돌부터 베스티의 13년 만의 1위 역주행, AI 보컬 화제곡의 TOP 10 진입·AI 시대 인문학 열풍까지, 매체의 경계가 허물어진 연말 문화 지도입니다.",
     "disclaimer": "본 페이지는 공개된 공식 차트·보도 자료를 바탕으로 재구성한 주간 큐레이션 서비스입니다. 집계 시점 및 플랫폼 기준에 따라 실제 순위는 변동될 수 있으며, 확인되지 않은 매출·판매부수 수치는 임의로 기재하지 않았습니다.",
-    "sourcesSummary": "영화 · KOBIS(2026.12.20 기준) · OTT · 키노라이츠(2026.12.20 기준) · 책 · 교보문고(2026.12.10~12.16 집계 (2026.12.18 발표)) · 음악 · Apple Music KR(2026.12.20 기준)",
+    "sourcesSummary": "영화 · KOBIS(2026.12.20 기준) · OTT · 키노라이츠(2026.12.20 기준) · 책 · 교보문고(2026.12.10~12.16 집계 (2026.12.18 발표)) · 음악 · Apple Music KR(2026.12.21 기준)",
     "officialLinks": [
       {
         "label": "KOBIS 박스오피스",
@@ -67,8 +67,8 @@
     "music": {
       "label": "음악 · Apple Music KR",
       "title": "Apple Music KR 인기곡 TOP 10",
-      "date": "2026.12.20 기준",
-      "sourceNote": "한국 Apple Music 공식 Most Played Top Songs RSS(2026.12.20) 자동 집계 데이터입니다.",
+      "date": "2026.12.21 기준",
+      "sourceNote": "한국 Apple Music 공식 Most Played Top Songs RSS(2026.12.21) 자동 집계 데이터입니다.",
       "chartUrl": "https://music.apple.com/kr/new/top-charts",
       "icon": "music",
       "affiliateText": "음원·OST 듣기 (제휴 슬롯)"
@@ -676,32 +676,13 @@
       "id": "music-2",
       "cat": "music",
       "rank": 2,
-      "changeType": "steady",
-      "changeText": "—",
-      "title": "체포하겠어",
-      "creator": "아일릿",
-      "genre": "K-Pop",
-      "metrics": [
-        "Apple Music KR 2위",
-        "발매 2026.10.26"
-      ],
-      "why": "한국 Apple Music 인기 곡 차트(2026.12.20) 2위. 강렬한 훅과 숏폼 챌린지가 꾸준히 회자되며 상위권을 지키고 있습니다.",
-      "comment": "강렬한 훅과 숏폼 챌린지가 만나 여전히 뜨거운 4세대 대표 음원 파워.",
-      "deep": "아일릿의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.20) 기준 2위입니다. 2026.10.26 발매 이후 꾸준한 재생을 이어가고 있습니다.",
-      "query": "아일릿 체포하겠어",
-      "url": "https://music.apple.com/kr/album/%EC%B2%B4%ED%8F%AC%ED%95%98%EA%B2%A0%EC%96%B4/6818511623?i=6818511627"
-    },
-    {
-      "id": "music-3",
-      "cat": "music",
-      "rank": 3,
-      "changeType": "steady",
-      "changeText": "—",
+      "changeType": "up",
+      "changeText": "▲1",
       "title": "Love is Blind",
       "creator": "코드 쿤스트 & 정국",
       "genre": "K-Pop",
       "metrics": [
-        "Apple Music KR 3위",
+        "Apple Music KR 2위",
         "발매 2026.12.03"
       ],
       "why": "한국 Apple Music 인기 곡 차트(2026.12.20) 3위. 코드 쿤스트와 정국의 신곡으로, 발매 직후부터 상위권에 안착했습니다.",
@@ -709,6 +690,25 @@
       "deep": "코드 쿤스트 & 정국의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.20) 기준 3위입니다. 2026.12.03 발매 이후 상위권 재생을 이어가고 있습니다.",
       "query": "코드 쿤스트 & 정국 Love is Blind",
       "url": "https://music.apple.com/kr/album/love-is-blind/6841269747?i=6841269754"
+    },
+    {
+      "id": "music-3",
+      "cat": "music",
+      "rank": 3,
+      "changeType": "down",
+      "changeText": "▼1",
+      "title": "체포하겠어",
+      "creator": "아일릿",
+      "genre": "K-Pop",
+      "metrics": [
+        "Apple Music KR 3위",
+        "발매 2026.10.26"
+      ],
+      "why": "한국 Apple Music 인기 곡 차트(2026.12.20) 2위. 강렬한 훅과 숏폼 챌린지가 꾸준히 회자되며 상위권을 지키고 있습니다.",
+      "comment": "강렬한 훅과 숏폼 챌린지가 만나 여전히 뜨거운 4세대 대표 음원 파워.",
+      "deep": "아일릿의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.20) 기준 2위입니다. 2026.10.26 발매 이후 꾸준한 재생을 이어가고 있습니다.",
+      "query": "아일릿 체포하겠어",
+      "url": "https://music.apple.com/kr/album/%EC%B2%B4%ED%8F%AC%ED%95%98%EA%B2%A0%EC%96%B4/6818511623?i=6818511627"
     },
     {
       "id": "music-4",
@@ -771,32 +771,13 @@
       "id": "music-7",
       "cat": "music",
       "rank": 7,
-      "changeType": "steady",
-      "changeText": "—",
-      "title": "With",
-      "creator": "리센느",
-      "genre": "K-Pop",
-      "metrics": [
-        "Apple Music KR 7위",
-        "발매 2026.11.03"
-      ],
-      "why": "한국 Apple Music 인기 곡 차트(2026.12.20)에서 7위를 기록하며 12월 대세 걸그룹의 존재감을 이어가고 있습니다.",
-      "comment": "단독콘서트와 전국투어 매진 행렬이 그대로 음원 차트 지배력으로 이어지는 중.",
-      "deep": "리센느의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.20) 기준 7위입니다. 2026.11.03 발매 이후 꾸준한 재생을 이어가고 있습니다.",
-      "query": "리센느 With",
-      "url": "https://music.apple.com/kr/album/with/6828335122?i=6828335406"
-    },
-    {
-      "id": "music-8",
-      "cat": "music",
-      "rank": 8,
-      "changeType": "steady",
-      "changeText": "—",
+      "changeType": "up",
+      "changeText": "▲1",
       "title": "Ling Ling",
       "creator": "검정치마",
       "genre": "음악",
       "metrics": [
-        "Apple Music KR 8위",
+        "Apple Music KR 7위",
         "발매 2022.09.15"
       ],
       "why": "한국 Apple Music 인기 곡 차트(2026.12.20) 8위. 2022년 발매된 검정치마의 곡이 여전히 TOP 10에서 재생되고 있습니다.",
@@ -806,16 +787,54 @@
       "url": "https://music.apple.com/kr/album/ling-ling/1644821406?i=1644821665"
     },
     {
+      "id": "music-8",
+      "cat": "music",
+      "rank": 8,
+      "changeType": "down",
+      "changeText": "▼1",
+      "title": "With",
+      "creator": "리센느",
+      "genre": "K-Pop",
+      "metrics": [
+        "Apple Music KR 8위",
+        "발매 2026.11.03"
+      ],
+      "why": "한국 Apple Music 인기 곡 차트(2026.12.20)에서 7위를 기록하며 12월 대세 걸그룹의 존재감을 이어가고 있습니다.",
+      "comment": "단독콘서트와 전국투어 매진 행렬이 그대로 음원 차트 지배력으로 이어지는 중.",
+      "deep": "리센느의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.20) 기준 7위입니다. 2026.11.03 발매 이후 꾸준한 재생을 이어가고 있습니다.",
+      "query": "리센느 With",
+      "url": "https://music.apple.com/kr/album/with/6828335122?i=6828335406"
+    },
+    {
       "id": "music-9",
       "cat": "music",
       "rank": 9,
-      "changeType": "steady",
-      "changeText": "—",
+      "changeType": "new",
+      "changeText": "NEW",
+      "title": "사랑한 만큼",
+      "creator": "팀",
+      "genre": "K-Pop",
+      "metrics": [
+        "Apple Music KR 9위",
+        "발매 2007.10.23"
+      ],
+      "why": "한국 Apple Music 인기 곡 차트(2026.12.21) 9위. 식지 않는 재생으로 TOP 10을 지키고 있습니다.",
+      "comment": "2007년 발매곡이 19년 만에 9위에 오른 역주행의 주인공. 시간을 건너 다시 사랑받는 스테디 트랙입니다.",
+      "deep": "팀의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.21) 기준 9위입니다. 2007.10.23 발매 이후 꾸준히 재생되고 있습니다.",
+      "query": "팀 사랑한 만큼",
+      "url": "https://music.apple.com/kr/album/%EC%82%AC%EB%9E%91%ED%95%9C-%EB%A7%8C%ED%81%BC/1608281009?i=1608281417"
+    },
+    {
+      "id": "music-10",
+      "cat": "music",
+      "rank": 10,
+      "changeType": "down",
+      "changeText": "▼1",
       "title": "REDRED",
       "creator": "코르티스",
       "genre": "K-Pop",
       "metrics": [
-        "Apple Music KR 9위",
+        "Apple Music KR 10위",
         "발매 2026.04.20"
       ],
       "why": "한국 Apple Music 인기 곡 차트(2026.12.20) 9위. 4월 발매된 곡이 연말까지 TOP 10을 지키며 꾸준한 재생을 이어가고 있습니다.",
@@ -823,25 +842,6 @@
       "deep": "코르티스의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.20) 기준 9위입니다. 2026.04.20 발매 이후 꾸준히 상위권 재생을 이어가고 있습니다.",
       "query": "코르티스 REDRED",
       "url": "https://music.apple.com/kr/album/redred/1887671065?i=1887671067"
-    },
-    {
-      "id": "music-10",
-      "cat": "music",
-      "rank": 10,
-      "changeType": "steady",
-      "changeText": "—",
-      "title": "Heavy Serenade",
-      "creator": "NMIXX",
-      "genre": "K-Pop",
-      "metrics": [
-        "Apple Music KR 10위",
-        "발매 2026.05.11"
-      ],
-      "why": "한국 Apple Music 인기 곡 차트(2026.12.20) 10위. 5월 발매된 NMIXX의 곡으로, 10위권에서 꾸준히 재생되고 있습니다.",
-      "comment": "5월 발매 이후 꾸준히 사랑받는 NMIXX의 트랙. 차트 마지막 자리까지 놓치기 아까운 곡입니다.",
-      "deep": "NMIXX의 곡으로 Apple Music Korea Most Played 공식 RSS(2026.12.20) 기준 10위입니다. 2026.05.11 발매 이후 꾸준히 재생되고 있습니다.",
-      "query": "NMIXX Heavy Serenade",
-      "url": "https://music.apple.com/kr/album/heavy-serenade/1892954835?i=1892954841"
     }
   ]
 }
