@@ -314,6 +314,10 @@
           </div>
           <h3 id="activeCatTitle" class="font-serif text-lg sm:text-xl font-bold mt-1.5">이번 주 4개 부문 핵심 랭킹 한눈에 보기</h3>
           <p id="activeCatSourceNote" class="text-xs text-white/75 mt-1 leading-relaxed"></p>
+          <div id="regionToggleWrap" class="hidden mt-3 inline-flex items-center gap-1 p-1 rounded-full bg-white/10 border border-white/15">
+            <button id="btnRegionKr" type="button" class="px-3 py-1 rounded-full text-xs font-semibold transition-all">한국 TOP 10</button>
+            <button id="btnRegionGlobal" type="button" class="px-3 py-1 rounded-full text-xs font-semibold transition-all">글로벌 TOP 10</button>
+          </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
@@ -378,7 +382,7 @@
       </div>
 
       <div class="pt-6 text-[11px] sm:text-xs text-white/55 space-y-1.5 leading-relaxed">
-        <p><strong class="text-white/80">업데이트 일정</strong> — 매주 월요일 오전 9시(KST) 공식 차트 자동 업데이트</p>
+        <p><strong class="text-white/80">업데이트 일정</strong> — <span id="footerSchedule">매주 일요일 오전 9시(KST) 공식 차트 자동 업데이트</span></p>
         <p><strong class="text-white/80">데이터 출처 및 기준일</strong> — <span id="footerSources">data/weekly.json에서 로드됩니다.</span></p>
         <p><strong class="text-white/80">면책 고지</strong> — <span id="footerDisclaimer">공개된 공식 차트 자료 기반의 큐레이션 서비스이며, 집계 시점 및 플랫폼 기준에 따라 실제 순위는 변동될 수 있습니다.</span></p>
       </div>
@@ -518,7 +522,9 @@
 
     function getCatBadgeLabel(cat) {
       if (cat === 'movie') return '영화';
+      if (cat === 'movieGlobal') return '글로벌 영화';
       if (cat === 'ott') return 'OTT';
+      if (cat === 'ottGlobal') return '글로벌 넷플릭스';
       if (cat === 'book') return '책';
       if (cat === 'music') return '음악';
       return '전체';
@@ -562,6 +568,10 @@
       }
       if (SITE_META.disclaimer) {
         document.getElementById('footerDisclaimer').textContent = SITE_META.disclaimer;
+      }
+      if (SITE_META.scheduleLabel) {
+        const fs = document.getElementById('footerSchedule');
+        if (fs) fs.textContent = SITE_META.scheduleLabel;
       }
       const linksWrap = document.getElementById('officialLinksWrap');
       if (Array.isArray(SITE_META.officialLinks)) {
@@ -620,10 +630,23 @@
     }
 
     function renderTabsAndFilters() {
-      const catNames = { all: '전체 하이라이트', movie: '영화', ott: 'OTT', book: '책', music: '음악' };
+      const catNames = {
+        all: '전체 하이라이트',
+        movie: '영화',
+        movieGlobal: '글로벌 영화',
+        ott: 'OTT',
+        ottGlobal: '글로벌 넷플릭스',
+        book: '책',
+        music: '음악'
+      };
+      const primaryTab = state.activeCat === 'movieGlobal'
+        ? 'movie'
+        : state.activeCat === 'ottGlobal'
+          ? 'ott'
+          : state.activeCat;
       document.querySelectorAll('.cat-tab').forEach((btn) => {
         const cat = btn.dataset.cat;
-        const active = cat === state.activeCat;
+        const active = cat === primaryTab;
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
         btn.textContent = catNames[cat];
         btn.className = `cat-tab shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
@@ -650,6 +673,30 @@
       document.getElementById('activeCatTitle').textContent = meta.title;
       document.getElementById('activeCatSourceNote').textContent = meta.sourceNote;
       document.getElementById('copyBtnLabel').textContent = state.activeCat === 'all' ? '전체 요약 복사' : `${catNames[state.activeCat]} 요약 복사`;
+      const regWrap = document.getElementById('regionToggleWrap');
+      const btnKr = document.getElementById('btnRegionKr');
+      const btnGl = document.getElementById('btnRegionGlobal');
+      if (state.activeCat === 'movie' || state.activeCat === 'movieGlobal') {
+        regWrap.classList.remove('hidden');
+        const isGl = state.activeCat === 'movieGlobal';
+        btnKr.textContent = '한국 박스오피스';
+        btnGl.textContent = '글로벌 흥행 TOP 10';
+        btnKr.className = `px-3 py-1 rounded-full text-xs font-semibold transition-all ${!isGl ? 'bg-gold text-navy shadow-sm' : 'text-white/80 hover:text-white'}`;
+        btnGl.className = `px-3 py-1 rounded-full text-xs font-semibold transition-all ${isGl ? 'bg-gold text-navy shadow-sm' : 'text-white/80 hover:text-white'}`;
+        btnKr.onclick = () => { state.activeCat = 'movie'; renderAll(); };
+        btnGl.onclick = () => { state.activeCat = 'movieGlobal'; renderAll(); };
+      } else if (state.activeCat === 'ott' || state.activeCat === 'ottGlobal') {
+        regWrap.classList.remove('hidden');
+        const isGl = state.activeCat === 'ottGlobal';
+        btnKr.textContent = '한국 넷플릭스';
+        btnGl.textContent = '글로벌 넷플릭스 TOP 10';
+        btnKr.className = `px-3 py-1 rounded-full text-xs font-semibold transition-all ${!isGl ? 'bg-gold text-navy shadow-sm' : 'text-white/80 hover:text-white'}`;
+        btnGl.className = `px-3 py-1 rounded-full text-xs font-semibold transition-all ${isGl ? 'bg-gold text-navy shadow-sm' : 'text-white/80 hover:text-white'}`;
+        btnKr.onclick = () => { state.activeCat = 'ott'; renderAll(); };
+        btnGl.onclick = () => { state.activeCat = 'ottGlobal'; renderAll(); };
+      } else {
+        regWrap.classList.add('hidden');
+      }
     }
 
     function matchesFilter(item) {
@@ -726,7 +773,7 @@
       if (!state.loaded) return;
 
       if (state.activeCat === 'all' && !state.searchQuery && state.activeFilter === 'all') {
-        const categories = ['movie', 'ott', 'book', 'music'];
+        const categories = ['movie', 'ott', 'book', 'music', 'movieGlobal', 'ottGlobal'];
         container.innerHTML = `<div class="space-y-10">` + categories.map((cat) => {
           const meta = CATEGORY_META[cat];
           if (!meta) return '';
@@ -799,7 +846,7 @@
       const header = `📌 [주간 베스트 10] ${issue}\n`;
       if (cat === 'all') {
         const lines = [header, `한 줄 총평: ${SITE_META.trendVerdict || ''}\n`];
-        ['movie', 'ott', 'book', 'music'].forEach((c) => {
+        ['movie', 'movieGlobal', 'ott', 'ottGlobal', 'book', 'music'].forEach((c) => {
           const label = (CATEGORY_META[c] && CATEGORY_META[c].label) || getCatBadgeLabel(c);
           const top3 = RANKINGS.filter((r) => r.cat === c).slice(0, 3);
           lines.push(`■ ${label}`);
