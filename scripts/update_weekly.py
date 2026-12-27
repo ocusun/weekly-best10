@@ -465,6 +465,20 @@ def fetch_aladin_books(
         return None
 
 
+def sync_music_chart_date(text: str, updated: str) -> str:
+    """Replace stale Apple Music chart/RSS reference dates with updated (YYYY.MM.DD).
+
+    Only touches dates inside Apple Music chart/RSS reference parentheses so
+    song release dates (e.g. "2013.10.17 발매") are never modified.
+    """
+    if not text:
+        return text
+    pattern = re.compile(
+        r"((?:한국\s*)?Apple Music[^()\n]{0,40}?\()\d{4}[.\-]\d{2}[.\-]\d{2}((?:\s*수집)?\))"
+    )
+    return pattern.sub(lambda m: f"{m.group(1)}{updated}{m.group(2)}", text)
+
+
 def fetch_apple_music_songs(
     prev_items: list[dict[str, Any]],
     now_kst: dt.datetime,
@@ -516,9 +530,9 @@ def fetch_apple_music_songs(
                     "creator": artist,
                     "genre": genre,
                     "metrics": metrics,
-                    "why": (existing or {}).get("why") or music_why_template(rank, updated),
+                    "why": sync_music_chart_date((existing or {}).get("why") or "", updated) or music_why_template(rank, updated),
                     "comment": (existing or {}).get("comment") or music_comment_template(rank, genre, release, now_kst),
-                    "deep": (existing or {}).get("deep") or default_deep,
+                    "deep": sync_music_chart_date((existing or {}).get("deep") or "", updated) or default_deep,
                     "query": f"{artist} {title}",
                     "url": link if link.startswith("http") else "",
                 }
