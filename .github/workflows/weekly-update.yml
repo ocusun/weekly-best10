@@ -2,8 +2,8 @@ name: Weekly Best 10 Auto Update
 
 on:
   schedule:
-    # 매주 월요일 오전 9:00 KST (UTC 00:00)
-    - cron: '0 0 * * 1'
+    # 매주 일요일 오전 9:00 KST (UTC 일요일 00:00)
+    - cron: '0 0 * * 0'
   workflow_dispatch:
 
 permissions:
