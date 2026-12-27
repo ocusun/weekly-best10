@@ -30,6 +30,7 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT_DIR / "data" / "weekly.json"
 OTT_OVERRIDE_FILE = ROOT_DIR / "data" / "ott_override.json"
+GLOBAL_OVERRIDE_FILE = ROOT_DIR / "data" / "global_override.json"
 
 KST = dt.timezone(dt.timedelta(hours=9))
 USER_AGENT = "WeeklyBest10Bot/1.0 (+https://github.com)"
@@ -201,7 +202,7 @@ def normalize_display_date(date_text: Any, label: str = "") -> str:
 def build_sources_summary(category_meta: dict[str, Any]) -> str:
     """Build the footer source summary without repeating the source name twice."""
     parts: list[str] = []
-    for cat in ("movie", "ott", "book", "music"):
+    for cat in ("movie", "movieGlobal", "ott", "ottGlobal", "book", "music"):
         cm = category_meta.get(cat) or {}
         label = str(cm.get("label") or "").strip()
         if not label:
@@ -297,7 +298,7 @@ def fetch_kobis_movies(
         return None
 
     # KOBIS weekly box office finalizes previous Mon-Sun on Monday.
-    # Query last Sunday (yesterday if run on Monday 09:00 KST).
+    # Query last Sunday (yesterday if run on Sunday 09:00 KST).
     target_date = (now_kst - dt.timedelta(days=1)).strftime("%Y%m%d")
     try:
         data = http_get_json(
@@ -561,6 +562,32 @@ def load_ott_override() -> tuple[list[dict[str, Any]], str | None, str | None] |
         return None
 
 
+def load_global_override() -> dict[str, tuple[list[dict[str, Any]], str | None, str | None]]:
+    result: dict[str, tuple[list[dict[str, Any]], str | None, str | None]] = {}
+    if not GLOBAL_OVERRIDE_FILE.exists():
+        log("data/global_override.json not found — preserving existing global rankings.")
+        return result
+    try:
+        data = json.loads(GLOBAL_OVERRIDE_FILE.read_text(encoding="utf-8"))
+        for cat in ("movieGlobal", "ottGlobal"):
+            block = data.get(cat) or {}
+            items = block.get("items") or []
+            if not isinstance(items, list) or len(items) == 0:
+                continue
+            normalized: list[dict[str, Any]] = []
+            for idx, item in enumerate(items[:10], start=1):
+                c = dict(item)
+                c["cat"] = cat
+                c["rank"] = int(c.get("rank") or idx)
+                c["id"] = f"{cat}-{c['rank']}"
+                normalized.append(c)
+            result[cat] = (normalized, block.get("date"), block.get("sourceNote"))
+            log(f"Loaded {len(normalized)} items for {cat} from data/global_override.json.")
+    except Exception as exc:
+        log(f"Failed to read global_override.json safely: {exc}")
+    return result
+
+
 def enrich_with_gemini(
     api_key: str,
     rankings: list[dict[str, Any]],
@@ -663,6 +690,8 @@ def main() -> int:
         "ott": [r for r in prev_rankings if r.get("cat") == "ott"],
         "book": [r for r in prev_rankings if r.get("cat") == "book"],
         "music": [r for r in prev_rankings if r.get("cat") == "music"],
+        "movieGlobal": [r for r in prev_rankings if r.get("cat") == "movieGlobal"],
+        "ottGlobal": [r for r in prev_rankings if r.get("cat") == "ottGlobal"],
     }
     category_meta = dict(current.get("categoryMeta") or {})
     meta = dict(current.get("meta") or {})
@@ -735,7 +764,26 @@ def main() -> int:
         log("No live feeds updated. Keeping data/weekly.json untouched.")
         return 0
 
-    merged_rankings = by_cat["movie"] + by_cat["ott"] + by_cat["book"] + by_cat["music"]
+    # 4b. Global Movies & Netflix Global (manual override JSON)
+    global_res = load_global_override()
+    for gcat, (gitems, gdate, gnote) in global_res.items():
+        if gitems != by_cat[gcat]:
+            by_cat[gcat] = gitems
+            if gcat in category_meta:
+                if gdate:
+                    category_meta[gcat]["date"] = gdate
+                if gnote:
+                    category_meta[gcat]["sourceNote"] = gnote
+            updated_categories.append(gcat)
+
+    merged_rankings = (
+        by_cat["movie"]
+        + by_cat["ott"]
+        + by_cat["book"]
+        + by_cat["music"]
+        + by_cat["movieGlobal"]
+        + by_cat["ottGlobal"]
+    )
     pairings = current.get("pairings") or []
 
     # 5. Optional Gemini commentary & pairing refresh
@@ -746,7 +794,10 @@ def main() -> int:
 
     meta["issueLabel"] = issue_label
     meta["updatedAt"] = now_kst.isoformat(timespec="seconds")
-    meta["dateBadge"] = f"{now_kst.strftime('%Y.%m.%d')} KST 기준 · 4개 부문 {len(merged_rankings)}선"
+    meta["dateBadge"] = f"{now_kst.strftime('%Y.%m.%d')}(일) 09:00 KST 집계 · 한국+글로벌 {len(merged_rankings)}선" if now_kst.weekday() == 6 else f"{now_kst.strftime('%Y.%m.%d')} KST 기준 · 한국+글로벌 {len(merged_rankings)}선"
+    meta["scheduleLabel"] = "매주 일요일 오전 9시(KST) 자동 업데이트"
+    if "all" in category_meta:
+        category_meta["all"]["date"] = f"기준일: {now_kst.strftime('%Y.%m.%d')} KST (한국·글로벌 통합)"
     if new_verdict:
         meta["trendVerdict"] = new_verdict
     # Keep the "전체 하이라이트" date in sync on every auto update.
@@ -754,7 +805,7 @@ def main() -> int:
         category_meta["all"]["date"] = f"기준일: {now_kst.strftime('%Y.%m.%d')} KST 기준"
     # Normalize every category date caption so the footer never repeats the
     # source name (e.g. "KOBIS(KOBIS 2026.12.20 기준)") and uses YYYY.MM.DD.
-    for cat in ("movie", "ott", "book", "music"):
+    for cat in ("movie", "movieGlobal", "ott", "ottGlobal", "book", "music"):
         cm = category_meta.get(cat)
         if isinstance(cm, dict) and cm.get("date"):
             cm["date"] = normalize_display_date(cm.get("date"), str(cm.get("label") or ""))
