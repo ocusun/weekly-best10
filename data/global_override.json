@@ -1,0 +1,375 @@
+{
+  "_note": "글로벌 영화(Box Office Mojo)와 글로벌 넷플릭스(FlixPatrol/Tudum) 수동 갱신용 파일입니다. items를 비워두거나 파일을 삭제하면 기존 data/weekly.json의 글로벌 순위가 유지됩니다.",
+  "movieGlobal": {
+    "date": "Box Office Mojo 2026.12.26 기준",
+    "sourceNote": "Box Office Mojo 집계 2026년 전 세계 누적 흥행 TOP 10입니다. (12월 개봉작 어벤져스: 둠스데이 단숨에 3위 진입)",
+    "items": [
+      {
+        "id": "movieGlobal-1",
+        "cat": "movieGlobal",
+        "rank": 1,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Spider-Man: Brand New Day",
+        "creator": "톰 홀랜드 주연 · Sony Pictures",
+        "genre": "액션 / 슈퍼히어로",
+        "metrics": [
+          "글로벌 $2.54B",
+          "2026 전 세계 1위"
+        ],
+        "why": "전 세계 누적 $2,540,458,670를 기록하며 2026년 유일하게 20억 달러를 돌파한 글로벌 박스오피스 1위작.",
+        "comment": "스파이더맨 브랜드 파워가 정점을 찍으며 2026년 극장가 최강자로 자리매김.",
+        "deep": "Box Office Mojo(2026.12.26 기준) 집계에서 압도적 1위를 유지 중이다. 국내 넷플릭스 영화 TOP 10에도 진입하며 극장·OTT 동시 흥행 중.",
+        "query": "Spider-Man Brand New Day box office"
+      },
+      {
+        "id": "movieGlobal-2",
+        "cat": "movieGlobal",
+        "rank": 2,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "The Odyssey",
+        "creator": "크리스토퍼 놀란 감독",
+        "genre": "서사 / 드라마",
+        "metrics": [
+          "글로벌 $1.81B",
+          "2026 전 세계 2위"
+        ],
+        "why": "호메로스의 고대 서사시를 크리스토퍼 놀란의 스케일로 옮겨 $1,812,772,097를 기록하며 20억 달러에 근접.",
+        "comment": "작가주의와 초대형 흥행의 완벽한 교차점. 올해 가장 압도적인 시네마 경험.",
+        "deep": "Box Office Mojo(2026.12.26 기준) 집계 2위이자 2026년 한국 개봉 외화 최상위 흥행작으로 기록됐다.",
+        "query": "The Odyssey Christopher Nolan box office"
+      },
+      {
+        "id": "movieGlobal-3",
+        "cat": "movieGlobal",
+        "rank": 3,
+        "changeType": "new",
+        "changeText": "NEW",
+        "title": "Avengers: Doomsday",
+        "creator": "마블 스튜디오 · 로버트 다우니 주니어",
+        "genre": "액션 / 블록버스터",
+        "metrics": [
+          "글로벌 $1.25B",
+          "12월 개봉 3위 진입"
+        ],
+        "why": "12월 개봉 직후 초단기간에 $1,253,039,013를 벌어들이며 단숨에 2026년 연간 글로벌 3위로 뛰어올랐다.",
+        "comment": "‘닥터 둠’으로 돌아온 로다주 효과가 전 세계 극장가를 연말 광풍으로 물들였다.",
+        "deep": "한국에서도 개봉 10일 만에 400만 관객을 돌파하며 12월 극장가 최강 흥행 속도를 보여주고 있다.",
+        "query": "Avengers Doomsday worldwide box office"
+      },
+      {
+        "id": "movieGlobal-4",
+        "cat": "movieGlobal",
+        "rank": 4,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Toy Story 5",
+        "creator": "Pixar Animation Studios",
+        "genre": "애니메이션 / 패밀리",
+        "metrics": [
+          "글로벌 $1.15B",
+          "2026 애니 1위"
+        ],
+        "why": "우디와 버즈의 귀환으로 $1,149,382,073를 달성하며 2026년 최고 흥행 애니메이션 타이틀을 차지했다.",
+        "comment": "세대를 건너 여전히 유효한 픽사의 마법. 가족 관객의 압도적 지지.",
+        "deep": "Box Office Mojo(2026.12.26 기준) 집계로 10억 달러 클럽에 가입한 2026년 6편의 작품 중 하나다.",
+        "query": "Toy Story 5 box office"
+      },
+      {
+        "id": "movieGlobal-5",
+        "cat": "movieGlobal",
+        "rank": 5,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Michael",
+        "creator": "자파르 잭슨 주연 · 전기 영화",
+        "genre": "음악 / 전기 드라마",
+        "metrics": [
+          "글로벌 $1.03B",
+          "10억 달러 돌파"
+        ],
+        "why": "팝의 황제 마이클 잭슨의 일대기를 조카 자파르 잭슨이 연기해 전 세계 $1,028,703,388 흥행을 기록했다.",
+        "comment": "전설적인 무대와 음악이 극장 사운드로 되살아난 올해 최대의 음악 영화.",
+        "deep": "전 세계 팬덤의 재관람 열기 속에 음악 전기 영화로는 이례적인 10억 달러 고지를 밟았다.",
+        "query": "Michael movie 2026 box office"
+      },
+      {
+        "id": "movieGlobal-6",
+        "cat": "movieGlobal",
+        "rank": 6,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "The Super Mario Galaxy Movie",
+        "creator": "Nintendo · Illumination",
+        "genre": "애니메이션 / 어드벤처",
+        "metrics": [
+          "글로벌 $1.01B",
+          "10억 달러 돌파"
+        ],
+        "why": "닌텐도 대표 IP 파워로 $1,012,633,975를 기록하며 게임 원작 영화의 연타석 흥행을 증명했다.",
+        "comment": "아이부터 레트로 게이머까지 모두를 극장으로 불러 모은 우주급 프랜차이즈.",
+        "deep": "Box Office Mojo(2026.12.26 기준) 집계 6위로, 2026년 6번째 10억 달러 돌파 영화다.",
+        "query": "The Super Mario Galaxy Movie box office"
+      },
+      {
+        "id": "movieGlobal-7",
+        "cat": "movieGlobal",
+        "rank": 7,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "The Devil Wears Prada 2",
+        "creator": "메릴 스트립, 앤 해서웨이 주연",
+        "genre": "드라마 / 코미디",
+        "metrics": [
+          "글로벌 $693M",
+          "20년 만의 속편"
+        ],
+        "why": "전작 개봉 20년 만의 귀환으로 $693,492,689를 기록하며 미란다 프리슬리 신드롬을 재현했다.",
+        "comment": "클래식 속편이 어떻게 사랑받는지 보여준 올해 가장 화려한 컴백.",
+        "deep": "원년 멤버들의 복귀와 현대 패션·미디어 산업을 비춘 각본으로 전 세계 성인 관객층을 사로잡았다.",
+        "query": "The Devil Wears Prada 2 box office"
+      },
+      {
+        "id": "movieGlobal-8",
+        "cat": "movieGlobal",
+        "rank": 8,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Project Hail Mary",
+        "creator": "라이언 고슬링 주연 · 앤디 위어 원작",
+        "genre": "SF / 어드벤처",
+        "metrics": [
+          "글로벌 $686M",
+          "비프랜차이즈 흥행"
+        ],
+        "why": "동명 베스트셀러를 원작으로 $685,581,051를 기록하며 2026년 가장 성공한 비프랜차이즈 영화 중 하나가 됐다.",
+        "comment": "과학적 상상력과 유머, 뜨거운 우정이 균형을 이룬 올해의 SF 수작.",
+        "deep": "속편이 넘치는 시장에서 원작 소설 팬덤과 입소문만으로 글로벌 8위에 오른 의미 있는 성과다.",
+        "query": "Project Hail Mary movie box office"
+      },
+      {
+        "id": "movieGlobal-9",
+        "cat": "movieGlobal",
+        "rank": 9,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Pegasus 3",
+        "creator": "중국 모터스포츠 코미디",
+        "genre": "코미디 / 스포츠",
+        "metrics": [
+          "글로벌 $662M",
+          "중국 시장 주도"
+        ],
+        "why": "전체 수익의 99% 이상을 북미 외 지역(중국 중심)에서 올리며 $662,279,307로 글로벌 9위를 지켰다.",
+        "comment": "중국 극장가의 거대한 단일 시장 규모를 다시 한번 실감하게 하는 흥행 기록.",
+        "deep": "Box Office Mojo(2026.12.26 기준) 집계에서 비할리우드 영화 중 유일하게 글로벌 TOP 10에 진입했다.",
+        "query": "Pegasus 3 box office 2026"
+      },
+      {
+        "id": "movieGlobal-10",
+        "cat": "movieGlobal",
+        "rank": 10,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "creator": "헝거게임 프리퀄 시리즈",
+        "genre": "SF / 액션",
+        "metrics": [
+          "글로벌 $587M",
+          "글로벌 TOP 10"
+        ],
+        "why": "견고한 영 어덜트 팬덤을 기반으로 $587,070,944를 기록하며 글로벌 TOP 10 마지막 자리를 차지했다.",
+        "comment": "원작 세계관의 힘을 꾸준히 증명하는 장기 프랜차이즈의 모범 사례.",
+        "deep": "연말 해외 주말 박스오피스에서도 여전히 상위권을 지키며 롱런 중이다.",
+        "query": "The Hunger Games Sunrise on the Reaping box office"
+      }
+    ]
+  },
+  "ottGlobal": {
+    "date": "FlixPatrol 2026.12.25~26 기준",
+    "sourceNote": "FlixPatrol 전 세계 넷플릭스 TV 쇼 일일 포인트 TOP 10(2026.12.25 기준, 12.26 Emily in Paris 898점 독주) 및 Netflix Tudum 주간 리포트 참고.",
+    "items": [
+      {
+        "id": "ottGlobal-1",
+        "cat": "ottGlobal",
+        "rank": 1,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Emily in Paris",
+        "creator": "Netflix Original (Season 6)",
+        "genre": "로맨틱 코미디 / 드라마",
+        "metrics": [
+          "FlixPatrol 848점",
+          "12/26 898점 독주"
+        ],
+        "why": "시즌6 공개(12.24) 직후 전 세계 수십 개국 1위를 휩쓸며 압도적인 글로벌 TV 쇼 정상에 올랐다.",
+        "comment": "연말 시즌마다 전 세계를 파리의 낭만으로 물들이는 글로벌 최강 히트 시리즈.",
+        "deep": "12월 26일 한국 넷플릭스 TV TOP 10에서도 6위로 진입하며 국내외 동시 화제를 모으고 있다.",
+        "query": "Emily in Paris Season 6 Netflix"
+      },
+      {
+        "id": "ottGlobal-2",
+        "cat": "ottGlobal",
+        "rank": 2,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "The Murder of JonBenét Ramsey",
+        "creator": "Netflix Original",
+        "genre": "범죄 / 드라마·다큐",
+        "metrics": [
+          "FlixPatrol 402점",
+          "Tudum 주간 화제 1위"
+        ],
+        "why": "실제 미제 사건을 조명한 강렬한 서사로 북미와 유럽을 중심으로 폭발적인 시청량을 기록 중이다.",
+        "comment": "오래된 사건의 여운을 다시 끌어올린 웰메이드 실화 기반 스릴러.",
+        "deep": "12월 14일 주간 Netflix Tudum 집계에서도 정상을 차지한 뒤 크리스마스 주간에도 2위를 지켰다.",
+        "query": "The Murder of JonBenet Ramsey Netflix"
+      },
+      {
+        "id": "ottGlobal-3",
+        "cat": "ottGlobal",
+        "rank": 3,
+        "changeType": "new",
+        "changeText": "NEW",
+        "title": "Hide and See!",
+        "creator": "Netflix TV Series",
+        "genre": "스릴러 / 엔터테인먼트",
+        "metrics": [
+          "FlixPatrol 268점",
+          "글로벌 3위"
+        ],
+        "why": "가벼운 접근성과 중독성 있는 전개로 연말 주말 글로벌 시청자층을 빠르게 흡수했다.",
+        "comment": "가볍게 틀어놓기 좋은 글로벌 연말 정주행 다크호스.",
+        "deep": "FlixPatrol(2026.12.25 기준) 전 세계 TV 3위(268점)를 기록하며 상위권에 안착했다.",
+        "query": "Hide and See Netflix 2026"
+      },
+      {
+        "id": "ottGlobal-4",
+        "cat": "ottGlobal",
+        "rank": 4,
+        "changeType": "up",
+        "changeText": "▲1",
+        "title": "From",
+        "creator": "미스터리 호러 시리즈",
+        "genre": "미스터리 / 호러",
+        "metrics": [
+          "FlixPatrol 266점",
+          "글로벌 4위"
+        ],
+        "why": "빠져나갈 수 없는 마을의 초자연 미스터리가 입소문을 타고 연말 정주행 열풍을 이어가고 있다.",
+        "comment": "다음 화를 누를 수밖에 없는 독보적 긴장감과 세계관.",
+        "deep": "12월 26일 FlixPatrol 집계에서는 3위(273점)로 한 계단 더 상승하며 꾸준한 상승세를 보였다.",
+        "query": "From TV series Netflix"
+      },
+      {
+        "id": "ottGlobal-5",
+        "cat": "ottGlobal",
+        "rank": 5,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Raising the Cannons",
+        "creator": "Netflix Original",
+        "genre": "드라마 / 코미디",
+        "metrics": [
+          "FlixPatrol 256점",
+          "글로벌 5위"
+        ],
+        "why": "영미권과 호주·뉴질랜드 등 영어권 국가를 중심으로 크리스마스 연휴 높은 인기를 기록했다.",
+        "comment": "연말 가족·친구와 함께 보기 편한 글로벌 화제작.",
+        "deep": "호주·자메이카·케냐·뉴질랜드 등에서 일일 1위를 차지하며 저변을 넓혔다.",
+        "query": "Raising the Cannons Netflix"
+      },
+      {
+        "id": "ottGlobal-6",
+        "cat": "ottGlobal",
+        "rank": 6,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Unaccustomed Earth",
+        "creator": "Netflix Original",
+        "genre": "드라마",
+        "metrics": [
+          "FlixPatrol 224점",
+          "글로벌 6위"
+        ],
+        "why": "섬세한 관계 서사와 깊이 있는 연기로 글로벌 드라마 팬층의 탄탄한 지지를 얻고 있다.",
+        "comment": "조용히 마음을 울리는 연말 밤 감성 드라마.",
+        "deep": "FlixPatrol(2026.12.25 기준) 전 세계 TV 6위(224점)를 기록했다.",
+        "query": "Unaccustomed Earth Netflix"
+      },
+      {
+        "id": "ottGlobal-7",
+        "cat": "ottGlobal",
+        "rank": 7,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Trinity",
+        "creator": "Netflix Original",
+        "genre": "스릴러 / 드라마",
+        "metrics": [
+          "FlixPatrol 212점",
+          "글로벌 7위"
+        ],
+        "why": "Tudum 주간 화제작으로 손꼽힌 스릴러 시리즈로 전 세계 TOP 10 상위권을 안정적으로 지키고 있다.",
+        "comment": "빠른 템포와 반전이 매력적인 글로벌 스릴러.",
+        "deep": "12월 26일에도 168점으로 7위권을 수성하며 롱런 조짐을 보였다.",
+        "query": "Trinity Netflix series 2026"
+      },
+      {
+        "id": "ottGlobal-8",
+        "cat": "ottGlobal",
+        "rank": 8,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "The Cage",
+        "creator": "Netflix Original",
+        "genre": "액션 / 스포츠 드라마",
+        "metrics": [
+          "FlixPatrol 205점",
+          "글로벌 8위"
+        ],
+        "why": "유럽과 남미 지역을 중심으로 강렬한 액션·승부 서사가 호평받으며 꾸준히 소비 중이다.",
+        "comment": "박진감 넘치는 전개로 스트레스를 날려주는 글로벌 액션물.",
+        "deep": "FlixPatrol(2026.12.25 기준) 전 세계 TV 8위(205점)를 기록했다.",
+        "query": "The Cage Netflix series"
+      },
+      {
+        "id": "ottGlobal-9",
+        "cat": "ottGlobal",
+        "rank": 9,
+        "changeType": "up",
+        "changeText": "▲3",
+        "title": "Grifters",
+        "creator": "Netflix Original (브라질)",
+        "genre": "범죄 / 드라마",
+        "metrics": [
+          "FlixPatrol 193점",
+          "Tudum 비영어 TV 1위"
+        ],
+        "why": "가족을 구하기 위해 온라인 사기 세계에 뛰어든 청년의 이야기로 Tudum 비영어 TV 1위(750만 뷰)를 지켰다.",
+        "comment": "남미를 넘어 글로벌로 뻗어 나간 중독성 강한 범죄 서사.",
+        "deep": "12월 26일 FlixPatrol 집계에서는 6위(168점)로 올라서며 비영어권 강자임을 재확인했다.",
+        "query": "Grifters Netflix Brazil 2026"
+      },
+      {
+        "id": "ottGlobal-10",
+        "cat": "ottGlobal",
+        "rank": 10,
+        "changeType": "steady",
+        "changeText": "—",
+        "title": "Lioness",
+        "creator": "첩보 / 액션 시리즈",
+        "genre": "첩보 / 스릴러",
+        "metrics": [
+          "FlixPatrol 141점",
+          "글로벌 10위"
+        ],
+        "why": "묵직한 첩보 액션과 캐릭터 매력으로 아프리카·영미권 등에서 꾸준한 재시청 수요를 확보했다.",
+        "comment": "긴장감 있는 첩보물을 찾는 시청자를 위한 확실한 선택.",
+        "deep": "FlixPatrol(2026.12.25 기준) 나이지리아 1위 등 글로벌 10위를 기록했다.",
+        "query": "Lioness TV series Netflix"
+      }
+    ]
+  }
+}
